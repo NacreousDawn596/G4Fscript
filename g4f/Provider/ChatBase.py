@@ -21,8 +21,10 @@ class ChatBase(AsyncGeneratorProvider):
     ) -> AsyncGenerator:
         if model == "gpt-4":
             chat_id = "quran---tafseer-saadi-pdf-wbgknt7zn"
-        elif model == "gpt-3.5-turbo" or True:
+        elif model == "gpt-3.5-turbo" or not model:
             chat_id = "chatbase--1--pdf-p680fxvnm"
+        else:
+            raise ValueError(f"Model are not supported: {model}")
         headers = {
             "User-Agent"         : "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36",
             "Accept"             : "*/*",
@@ -45,9 +47,7 @@ class ChatBase(AsyncGeneratorProvider):
             async with session.post("https://www.chatbase.co/api/fe/chat", json=data) as response:
                 response.raise_for_status()
                 async for stream in response.content.iter_any():
-                    stream = stream.decode()
-                    if stream:
-                        yield stream
+                    yield stream.decode()
 
 
     @classmethod
