@@ -1,11 +1,12 @@
 from __future__ import annotations
 
-from aiohttp import ClientSession
+from aiohttp import ClientSession, ClientResponseError
 from urllib.parse import urlencode
+import io
 
 from ..typing import AsyncResult, Messages
 from .base_provider import AsyncGeneratorProvider, ProviderModelMixin
-from ..image import ImageResponse
+from ..image import ImageResponse, is_accepted_format
 
 class FluxAirforce(AsyncGeneratorProvider, ProviderModelMixin):
     url = "https://flux.api.airforce/"
@@ -43,7 +44,6 @@ class FluxAirforce(AsyncGeneratorProvider, ProviderModelMixin):
             "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/127.0.0.0 Safari/537.36"
         }
 
-        # Assume the last message in the messages list is the prompt
         prompt = messages[-1]['content'] if messages else ""
 
         params = {
@@ -53,17 +53,30 @@ class FluxAirforce(AsyncGeneratorProvider, ProviderModelMixin):
             "model": model
         }
 
-        # Remove None values from params
         params = {k: v for k, v in params.items() if v is not None}
 
-        async with ClientSession(headers=headers) as session:
-            async with session.get(f"{cls.api_endpoint}", params=params, proxy=proxy) as response:
-                response.raise_for_status()
-                
-                # Get the URL of the generated image
-                image_url = str(response.url)
-                
-                # Create an ImageResponse object
-                image_response = ImageResponse(image_url, prompt)
-                
-                yield image_response
+        try:
+            async with ClientSession(headers=headers) as session:
+                async with session.get(f"{cls.api_endpoint}", params=params, proxy=proxy) as response:
+                    response.raise_for_status()
+                    
+                    content = await response.read()
+                    
+                    if response.content_type.startswith('image/'):
+                        image_url = str(response.url)
+                        yield ImageResponse(image_url, prompt)
+                    else:
+                        try:
+                            text = content.decode('utf-8', errors='ignore')
+                            yield f"Error: {text}"
+                        except Exception as decode_error:
+                            yield f"Error: Unable to decode response - {str(decode_error)}"
+
+        except ClientResponseError as e:
+            yield f"Error: HTTP {e.status}: {e.message}"
+        except Exception as e:
+            yield f"Unexpected error: {str(e)}"
+
+        finally:
+            if not session.closed:
+                await session.close()
