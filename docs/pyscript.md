@@ -22,6 +22,10 @@ For local development from this repository, build a wheel and serve it from the 
 
 The package is installed as `g4fscript`, but imports intentionally remain `g4f` for compatibility with upstream examples.
 
+## Full example
+
+Open [etc/examples/pyscript_browser_fetch.html](../etc/examples/pyscript_browser_fetch.html) for a complete browser chat page using `AsyncClient` and `BrowserFetch`.
+
 ## Browser-friendly provider
 
 Use `BrowserFetch` for CORS-enabled OpenAI-compatible APIs. It uses PyScript's browser fetch bridge instead of desktop networking helpers.
