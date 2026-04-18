@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from collections.abc import Iterable as IterableABC, Mapping
 from pathlib import Path
 from typing import Any, Iterable
 
@@ -43,14 +44,14 @@ def iter_strings(value: Any) -> Iterable[str]:
         if value:
             yield value
         return
-    if isinstance(value, dict):
+    if isinstance(value, Mapping):
         for key, item in value.items():
-            if isinstance(item, str):
-                yield item
-            elif isinstance(key, str):
+            if isinstance(key, str):
                 yield key
+            else:
+                yield from iter_strings(item)
         return
-    if isinstance(value, (list, tuple, set)):
+    if isinstance(value, IterableABC):
         for item in value:
             yield from iter_strings(item)
         return

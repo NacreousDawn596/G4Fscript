@@ -134,7 +134,7 @@ Use the `pyscript` extra:
 
 ```json
 {
-  "interpreter": "0.29.0",
+  "interpreter": "https://cdn.jsdelivr.net/pyodide/v0.29.0/full/pyodide.mjs",
   "packages": ["g4fscript[pyscript]"]
 }
 ```
@@ -143,7 +143,7 @@ During local development, build a wheel and serve it from the same origin as you
 
 ```json
 {
-  "interpreter": "0.29.0",
+  "interpreter": "https://cdn.jsdelivr.net/pyodide/v0.29.0/full/pyodide.mjs",
   "packages": ["./dist/g4fscript-0.0.0-py3-none-any.whl"]
 }
 ```

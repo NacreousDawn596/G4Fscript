@@ -217,10 +217,11 @@
   </main>
 
   <!-- Before the package is published, build a wheel and replace the package entry
-       with a served wheel URL such as "./dist/g4fscript-0.0.0-py3-none-any.whl". -->
+       with a served wheel URL such as "./dist/g4fscript-0.0.0-py3-none-any.whl".
+       Serve this file over localhost instead of opening it with file:// for local wheels. -->
   <py-config>
   {
-    "interpreter": "0.29.0",
+    "interpreter": "https://cdn.jsdelivr.net/pyodide/v0.29.0/full/pyodide.mjs",
     "packages": ["g4fscript[pyscript]"]
   }
   </py-config>

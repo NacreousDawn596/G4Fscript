@@ -6,16 +6,17 @@
 
 ```json
 {
-  "interpreter": "0.29.0",
+  "interpreter": "https://cdn.jsdelivr.net/pyodide/v0.29.0/full/pyodide.mjs",
   "packages": ["g4fscript[pyscript]"]
 }
 ```
 
 For local development from this repository, build a wheel and serve it from the same origin as the page, then point the PyScript `packages` list at that wheel URL.
+Use a local HTTP server instead of opening the HTML file with `file://`, especially when loading local wheels or relative assets.
 
 ```json
 {
-  "interpreter": "0.29.0",
+  "interpreter": "https://cdn.jsdelivr.net/pyodide/v0.29.0/full/pyodide.mjs",
   "packages": ["./dist/g4fscript-0.0.0-py3-none-any.whl"]
 }
 ```

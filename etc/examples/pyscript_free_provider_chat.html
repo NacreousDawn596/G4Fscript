@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>g4fscript free provider chat</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f8fb;
+      --panel: #ffffff;
+      --ink: #172033;
+      --muted: #657083;
+      --line: #d9e0ea;
+      --accent: #087f8c;
+      --accent-dark: #055f69;
+      --error: #a22020;
+      --ok: #236b45;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    main {
+      width: min(980px, calc(100vw - 32px));
+      margin: 0 auto;
+      padding: 36px 0;
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-size: 2rem;
+      line-height: 1.1;
+      letter-spacing: 0;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      box-shadow: 0 14px 34px rgba(23, 32, 51, 0.08);
+    }
+
+    label {
+      display: grid;
+      gap: 7px;
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 650;
+    }
+
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 11px 12px;
+      color: var(--ink);
+      background: #fbfdff;
+      font: inherit;
+    }
+
+    textarea {
+      min-height: 180px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    select:focus,
+    textarea:focus {
+      outline: 3px solid rgba(8, 127, 140, 0.18);
+      border-color: var(--accent);
+    }
+
+    .check {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 16px;
+      color: var(--ink);
+      font-size: 0.92rem;
+      font-weight: 650;
+    }
+
+    .check input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+    }
+
+    .check.disabled {
+      color: var(--muted);
+    }
+
+    button {
+      width: 100%;
+      min-height: 44px;
+      border: 0;
+      border-radius: 6px;
+      background: var(--accent);
+      color: white;
+      font: inherit;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: var(--accent-dark);
+    }
+
+    button:disabled {
+      cursor: wait;
+      opacity: 0.68;
+    }
+
+    .status {
+      margin: 0 0 12px;
+      color: var(--ok);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .status.error {
+      color: var(--error);
+    }
+
+    pre {
+      min-height: 360px;
+      margin: 0;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      line-height: 1.5;
+      font: 0.96rem ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    }
+
+    @media (max-width: 760px) {
+      main {
+        width: min(100vw - 24px, 640px);
+        padding: 24px 0;
+      }
+
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Free provider chat</h1>
+
+    <section class="workspace">
+      <div class="panel">
+        <label>
+          Provider
+          <select id="provider-select" disabled>
+            <option>Loading providers...</option>
+          </select>
+        </label>
+
+        <label>
+          Model
+          <select id="model-select" disabled>
+            <option>Loading models...</option>
+          </select>
+        </label>
+
+        <label class="check" id="stream-row">
+          <input id="stream-toggle" type="checkbox">
+          <span>Stream</span>
+        </label>
+
+        <label>
+          Prompt
+          <textarea id="prompt">Write a short note about why running Python in the browser is useful.</textarea>
+        </label>
+
+        <button id="send-button" type="button" disabled>Send</button>
+      </div>
+
+      <div class="panel">
+        <p id="status" class="status">Loading providers...</p>
+        <pre id="output">Output will appear here.</pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const providerSelect = document.querySelector("#provider-select");
+    const modelSelect = document.querySelector("#model-select");
+    const streamToggle = document.querySelector("#stream-toggle");
+    const streamRow = document.querySelector("#stream-row");
+    const sendButton = document.querySelector("#send-button");
+    const promptInput = document.querySelector("#prompt");
+    const output = document.querySelector("#output");
+    const status = document.querySelector("#status");
+
+    const providers = [
+      {
+        id: "api-airforce",
+        label: "ApiAirforce",
+        modelsUrl: "https://api.airforce/v1/models",
+        chatUrl: "https://api.airforce/v1/chat/completions",
+        fallbackModels: [
+          { id: "gemma3-270m:free", supportsStream: true, supportsNonStream: true },
+          { id: "roleplay:free", supportsStream: true, supportsNonStream: true },
+        ],
+        parseModels(data) {
+          const models = Array.isArray(data?.data) ? data.data : [];
+          return models
+            .filter((model) => model && typeof model.id === "string")
+            .filter((model) => model.supports_chat !== false)
+            .filter((model) => !model.status || ["operational", "stable"].includes(model.status))
+            .filter((model) => model.pricepermilliontokens === 0 || model.id.endsWith(":free"))
+            .filter((model) => model.supports_non_streaming !== false)
+            .map((model) => ({
+              id: model.id,
+              supportsStream: model.supports_streaming !== false,
+              supportsNonStream: model.supports_non_streaming !== false,
+            }));
+        },
+      },
+      {
+        id: "pollinations",
+        label: "PollinationsAI",
+        modelsUrl: "https://text.pollinations.ai/openai/models",
+        chatUrl: "https://text.pollinations.ai/openai",
+        fallbackModels: [
+          { id: "openai-fast", supportsStream: false, supportsNonStream: true },
+        ],
+        parseModels(data) {
+          const models = Array.isArray(data?.data) ? data.data : [];
+          return models
+            .filter((model) => model && typeof model.id === "string")
+            .map((model) => ({
+              id: model.id,
+              supportsStream: false,
+              supportsNonStream: true,
+            }));
+        },
+      },
+    ];
+
+    let loadedProviders = [];
+
+    function setStatus(message, isError = false) {
+      status.textContent = message;
+      status.className = isError ? "status error" : "status";
+    }
+
+    function option(value, text, disabled = false) {
+      const item = document.createElement("option");
+      item.value = value;
+      item.textContent = text;
+      item.disabled = disabled;
+      return item;
+    }
+
+    function clearSelect(select) {
+      while (select.firstChild) {
+        select.removeChild(select.firstChild);
+      }
+    }
+
+    async function fetchJson(url, requestOptions = {}) {
+      const response = await fetch(url, requestOptions);
+      const text = await response.text();
+      let data = null;
+      try {
+        data = text ? JSON.parse(text) : null;
+      } catch {
+        data = null;
+      }
+      if (!response.ok) {
+        const detail = data?.error?.message || data?.error || text || response.statusText;
+        throw new Error(`HTTP ${response.status}: ${detail}`);
+      }
+      return data;
+    }
+
+    function uniqueModels(models) {
+      const seen = new Set();
+      const result = [];
+      for (const model of models) {
+        if (!model?.id || seen.has(model.id)) {
+          continue;
+        }
+        seen.add(model.id);
+        result.push(model);
+      }
+      return result;
+    }
+
+    async function loadProvider(provider) {
+      try {
+        const data = await fetchJson(provider.modelsUrl);
+        const models = uniqueModels(provider.parseModels(data));
+        return {
+          ...provider,
+          models: models.length ? models : provider.fallbackModels,
+          loadError: null,
+        };
+      } catch (error) {
+        return {
+          ...provider,
+          models: provider.fallbackModels,
+          loadError: error.message,
+        };
+      }
+    }
+
+    function selectedProvider() {
+      return loadedProviders.find((provider) => provider.id === providerSelect.value);
+    }
+
+    function selectedModel() {
+      const provider = selectedProvider();
+      return provider?.models.find((model) => model.id === modelSelect.value);
+    }
+
+    function updateModels() {
+      const provider = selectedProvider();
+      clearSelect(modelSelect);
+
+      if (!provider || !provider.models.length) {
+        modelSelect.appendChild(option("", "No models", true));
+        modelSelect.disabled = true;
+        streamToggle.checked = false;
+        streamToggle.disabled = true;
+        streamRow.classList.add("disabled");
+        return;
+      }
+
+      for (const model of provider.models) {
+        modelSelect.appendChild(option(model.id, model.id));
+      }
+      modelSelect.disabled = false;
+      updateStreamState();
+    }
+
+    function updateStreamState() {
+      const model = selectedModel();
+      const canStream = Boolean(model?.supportsStream);
+
+      streamToggle.disabled = !canStream;
+      if (!canStream) {
+        streamToggle.checked = false;
+        streamRow.classList.add("disabled");
+      } else {
+        streamRow.classList.remove("disabled");
+      }
+    }
+
+    function loadProviderOptions() {
+      clearSelect(providerSelect);
+
+      if (!loadedProviders.length) {
+        providerSelect.appendChild(option("", "No browser providers found", true));
+        providerSelect.disabled = true;
+        sendButton.disabled = true;
+        setStatus("No browser-compatible free providers found.", true);
+        return;
+      }
+
+      for (const provider of loadedProviders) {
+        providerSelect.appendChild(option(provider.id, `${provider.label} (${provider.models.length})`));
+      }
+
+      providerSelect.disabled = false;
+      sendButton.disabled = false;
+      updateModels();
+
+      const failed = loadedProviders.filter((provider) => provider.loadError).length;
+      setStatus(failed ? `Loaded ${loadedProviders.length} providers; ${failed} used fallback models.` : `Loaded ${loadedProviders.length} providers.`);
+    }
+
+    function buildPayload(model, prompt, stream) {
+      return {
+        model,
+        messages: [{ role: "user", content: prompt }],
+        stream,
+        max_tokens: 512,
+        temperature: 0.7,
+      };
+    }
+
+    function extractMessage(data) {
+      if (data?.error) {
+        throw new Error(data.error.message || data.error);
+      }
+      const choice = data?.choices?.[0];
+      const content = choice?.message?.content ?? choice?.delta?.content ?? "";
+      if (Array.isArray(content)) {
+        return content
+          .filter((item) => item?.type === "text" || item?.type === "output_text")
+          .map((item) => item.text || "")
+          .join("");
+      }
+      return String(content || "");
+    }
+
+    function appendSseData(rawData) {
+      const data = rawData.trim();
+      if (!data || data === "[DONE]") {
+        return data === "[DONE]";
+      }
+      const parsed = JSON.parse(data);
+      const text = extractMessage(parsed);
+      if (text) {
+        output.textContent += text;
+      }
+      return false;
+    }
+
+    async function runStreaming(provider, payload) {
+      const response = await fetch(provider.chatUrl, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      if (!response.ok || !response.body) {
+        const text = await response.text();
+        throw new Error(`HTTP ${response.status}: ${text || response.statusText}`);
+      }
+
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = "";
+
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) {
+          break;
+        }
+
+        buffer += decoder.decode(value, { stream: true });
+        const events = buffer.split("\n\n");
+        buffer = events.pop() || "";
+
+        for (const eventText of events) {
+          const dataLines = eventText
+            .split("\n")
+            .map((line) => line.trim())
+            .filter((line) => line.startsWith("data:"))
+            .map((line) => line.slice(5).trim());
+
+          for (const dataLine of dataLines) {
+            if (appendSseData(dataLine)) {
+              return;
+            }
+          }
+        }
+      }
+
+      if (buffer.trim()) {
+        const dataLines = buffer
+          .split("\n")
+          .map((line) => line.trim())
+          .filter((line) => line.startsWith("data:"))
+          .map((line) => line.slice(5).trim());
+        for (const dataLine of dataLines) {
+          appendSseData(dataLine);
+        }
+      }
+    }
+
+    async function runNonStreaming(provider, payload) {
+      const data = await fetchJson(provider.chatUrl, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      output.textContent = extractMessage(data);
+    }
+
+    async function sendPrompt(event) {
+      event.preventDefault();
+
+      const provider = selectedProvider();
+      const model = selectedModel();
+      const prompt = promptInput.value.trim();
+      const stream = streamToggle.checked && Boolean(model?.supportsStream);
+
+      if (!provider || !model) {
+        setStatus("Choose a provider and model first.", true);
+        return;
+      }
+
+      if (!prompt) {
+        setStatus("Prompt is empty.", true);
+        return;
+      }
+
+      sendButton.disabled = true;
+      output.textContent = "";
+      setStatus(`Running ${provider.label}...`);
+
+      try {
+        const payload = buildPayload(model.id, prompt, stream);
+        if (stream) {
+          await runStreaming(provider, payload);
+        } else {
+          await runNonStreaming(provider, payload);
+        }
+        setStatus(`Done with ${provider.label}.`);
+      } catch (error) {
+        output.textContent = `${error.name}: ${error.message}`;
+        setStatus("Request failed.", true);
+      } finally {
+        sendButton.disabled = false;
+      }
+    }
+
+    providerSelect.addEventListener("change", updateModels);
+    modelSelect.addEventListener("change", updateStreamState);
+    sendButton.addEventListener("click", sendPrompt);
+
+    Promise.all(providers.map(loadProvider)).then((records) => {
+      loadedProviders = records.filter((provider) => provider.models.length);
+      loadProviderOptions();
+    }).catch((error) => {
+      output.textContent = `${error.name}: ${error.message}`;
+      setStatus("Provider loading failed.", true);
+    });
+  </script>
+</body>
+</html>
