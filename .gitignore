@@ -1,14 +1,120 @@
-bin
-dist
-__pycache__
-generated_media
-site-packages
-projects
-node_modules
-g4f.egg-info
+# Bytecode and interpreter caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments and local installs
+.venv/
+venv/
+env/
+ENV/
+/bin/
+/include/
+/lib/
+/lib64/
+/share/
+/site-packages/
+/pyvenv.cfg
+
+# Python build and package output
+/build/
+/dist/
+/.eggs/
+*.egg-info/
+*.egg
+pip-wheel-metadata/
+wheelhouse/
+
+# Test, coverage, and type-checking caches
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.pytest_cache/
+.hypothesis/
+.mypy_cache/
+.pyre/
+.ruff_cache/
+.tox/
+.nox/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+!example.env
+.pa.py
+har_and_cookies/
+*.har
+
+# g4fscript runtime output
+generated_media/*
+!generated_media/.gitkeep
 models/models.json
-pyvenv.cfg
-lib64
-/.idea
-container/
-g4f.dev
+models/**/*.gguf
+models/**/*.bin
+models/**/*.safetensors
+models/**/*.onnx
+models/**/*.pt
+models/**/*.pth
+
+# PyScript/static site output
+/g4f.dev/
+
+# Docker and local container state
+/container/
+docker-compose.override.yml
+
+# Platform build artifacts
+/debian/
+*.deb
+*.buildinfo
+*.changes
+*.dsc
+*.tar.xz
+*.tar.gz
+*.tar.bz2
+
+# Nuitka and executable bundles
+*.build/
+*.dist/
+*.onefile-build/
+*.exe
+*.app/
+
+# Android/Buildozer and Gradle output
+projects/android/.buildozer/
+projects/android/bin/
+projects/android/.gradle/
+projects/android/build/
+
+# Windows project build output
+projects/windows/build/
+projects/windows/dist/
+
+# Node/PyScript helper dependencies
+node_modules/
+.pnpm-store/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Logs and temporary files
+*.log
+logs/
+*.tmp
+*.temp
+.cache/
+tmp/
+temp/
+
+# Editor, IDE, and OS clutter
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
