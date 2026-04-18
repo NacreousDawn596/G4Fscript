@@ -1,172 +1,137 @@
 # g4fscript
 
-[![PyPI](https://img.shields.io/pypi/v/g4fscript)](https://pypi.org/project/g4fscript) [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-red.svg)](https://www.gnu.org/licenses/gpl-3.0.txt) [![PyPI Downloads](https://static.pepy.tech/personalized-badge/g4fscript?period=total&units=INTERNATIONAL_SYSTEM&left_color=GREY&right_color=GREEN&left_text=downloads)](https://pepy.tech/projects/g4fscript) ![GitHub Repo stars](https://img.shields.io/github/stars/NacreousDawn596/g4fscript)
+[![License: GPL v3](https://img.shields.io/badge/license-GPLv3-red.svg)](LICENSE)
+[![Repository](https://img.shields.io/badge/repo-NacreousDawn596%2Fg4fscript-blue)](https://github.com/NacreousDawn596/g4fscript)
+[![Upstream](https://img.shields.io/badge/upstream-xtekky%2Fgpt4free-lightgrey)](https://github.com/xtekky/gpt4free)
 
-<p align="center">
-  <img src="https://g4f.dev/docs/images/477107515-7f60c240-00fa-4c37-bf7f-ae5cc20906a1.png" alt="GPT4Free logo" height="200" />
-</p>
+`g4fscript` is a PyScript-friendly fork of `gpt4free`.
 
-<p align="center">
-  <span style="background: linear-gradient(45deg, #12c2e9, #c471ed, #f64f59); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
-    <strong>Created by <a href="https://github.com/xtekky">@xtekky</a>,<br> maintained by <a href="https://github.com/hlohaus">@hlohaus</a></strong>
-  </span>
-</p>
-<p align="center">
-<span>Support the project on</span>
-      <a href="https://github.com/sponsors/hlohaus" target="_blank" rel="noopener noreferrer">
-        GitHub Sponsors
-      </a>
-      ❤️
-</p>
-<p align="center">
-Live demo & docs: https://g4f.dev | Documentation: https://g4f.dev/docs
-</p>
+The installable distribution is named `g4fscript`. The Python import package remains `g4f` so existing upstream examples, provider modules, and client code keep working.
 
----
+This fork focuses on:
 
-GPT4Free (g4f) is a community-driven project that aggregates multiple accessible providers and interfaces to make working with modern LLMs and media-generation models easier and more flexible. GPT4Free aims to offer multi-provider support, local GUI, OpenAI-compatible REST APIs, and convenient Python and JavaScript clients — all under a community-first license.
+- keeping the upstream `g4f` Python API compatible;
+- adding a browser-safe PyScript/Pyodide path;
+- exposing a `BrowserFetch` provider for CORS-enabled OpenAI-compatible APIs;
+- keeping the desktop GUI, CLI, API server, MCP server, providers, and examples usable from normal Python installs;
+- documenting the sharp edges that matter in browsers.
 
-g4fscript is a PyScript-compatible fork of GPT4Free. The installable distribution package is `g4fscript`; the Python import package remains `g4f` for upstream compatibility.
+## Contents
 
-This README is a consolidated guide to installing, running, and contributing to g4fscript.
-
-Table of contents
-- [What’s included](#whats-included)
-- [Quick links](#quick-links)
-- [Requirements & compatibility](#requirements--compatibility)
-- [Installation](#installation)
-  - [Docker (recommended)](#docker-recommended)
-  - [Slim Docker image](#slim-docker-image)
-  - [Windows (.exe)](#windows-exe)
-  - [Python (pip / from source / partial installs)](#python-pip--from-source--partial-installs)
-- [Running the app](#running-the-app)
-  - [GUI (web client)](#gui-web-client)
-  - [FastAPI / Interference API](#fastapi--interference-api)
-  - [CLI](#cli)
-  - [Optional provider login (desktop in container)](#optional-provider-login-desktop-in-container)
-- [Using the Python client](#using-the-python-client)
-  - [Synchronous text example](#synchronous-text-example)
-  - [Image generation example](#image-generation-example)
-  - [Async client example](#async-client-example)
-- [Using GPT4Free.js (browser JS client)](#using-gpt4freejs-browser-js-client)
-- [Providers & models (overview)](#providers--models-overview)
-- [Local inference & media](#local-inference--media)
-- [Configuration & customization](#configuration--customization)
-- [Running on smartphone](#running-on-smartphone)
-- [Interference API (OpenAI‑compatible)](#interference-api-openai-compatible)
-- [Examples & common patterns](#examples--common-patterns)
-- [Contributing](#contributing)
-  - [How to create a new provider](#how-to-create-a-new-provider)
-  - [How AI can help you write code](#how-ai-can-help-you-write-code)
-- [Security, privacy & takedown policy](#security-privacy--takedown-policy)
-- [Credits, contributors & attribution](#credits-contributors--attribution)
-- [Powered-by highlights](#powered-by-highlights)
-- [Changelog & releases](#changelog--releases)
-- [Manifesto / Project principles](#manifesto--project-principles)
+- [Install](#install)
+- [Quick Start](#quick-start)
+- [PyScript Usage](#pyscript-usage)
+- [Examples](#examples)
+- [Providers And Models](#providers-and-models)
+- [GUI, API, CLI, And MCP](#gui-api-cli-and-mcp)
+- [Docker](#docker)
+- [Project Layout](#project-layout)
+- [Development](#development)
+- [Compatibility Notes](#compatibility-notes)
+- [Legal And Safety](#legal-and-safety)
+- [Credits](#credits)
 - [License](#license)
-- [Contact & sponsorship](#contact--sponsorship)
-- [Appendix: Quick commands & examples](#appendix-quick-commands--examples)
 
----
+## Install
 
-## What’s included
-- Python client library and async client.
-- Optional local web GUI.
-- FastAPI-based OpenAI-compatible API (Interference API).
-- Official browser JS client (g4f.dev distribution).
-- Docker images (full and slim).
-- Multi-provider adapters (LLMs, media providers, local inference backends).
-- Tooling for image/audio/video generation and media persistence.
+Install the published package when it is available:
 
----
-
-## Quick links
-- Website & docs: https://g4f.dev | https://g4f.dev/docs  
-- PyPI: https://pypi.org/project/g4fscript  
-- Docker image: https://hub.docker.com/r/hlohaus789/g4f  
-- Releases: https://github.com/NacreousDawn596/g4fscript/releases  
-- Issues: https://github.com/NacreousDawn596/g4fscript/issues  
-- Community: Telegram (https://telegram.me/g4f_channel) · Discord News (https://discord.gg/5E39JUWUFa) · Discord Support (https://discord.gg/qXA4Wf4Fsm)
-
----
-
-## Requirements & compatibility
-- Python 3.10+ recommended.
-- Google Chrome/Chromium for providers using browser automation.
-- Docker for containerized deployment.
-- Works on x86_64 and arm64 (slim image supports both).
-- PyScript/Pyodide is supported for async, browser-compatible usage through `g4fscript[pyscript]` and the `BrowserFetch` provider.
-- Some provider adapters may require platform-specific tooling (Chrome/Chromium, etc.). Check provider docs for details.
-
----
-
-## Installation
-
-### Docker (recommended)
-1. Install Docker: https://docs.docker.com/get-docker/
-2. Create persistent directories:
-   - Example (Linux/macOS):
-     ```bash
-     mkdir -p ${PWD}/har_and_cookies ${PWD}/generated_media
-     sudo chown -R 1200:1201 ${PWD}/har_and_cookies ${PWD}/generated_media
-     ```
-3. Pull image:
-   ```bash
-   docker pull hlohaus789/g4f
-   ```
-4. Run container:
-   ```bash
-   docker run -p 8080:8080 -p 7900:7900 \
-     --shm-size="2g" \
-     -v ${PWD}/har_and_cookies:/app/har_and_cookies \
-     -v ${PWD}/generated_media:/app/generated_media \
-     hlohaus789/g4f:latest
-   ```
-Notes:
-- Port 8080 serves GUI/API; 7900 can expose a VNC-like desktop for provider logins (optional).
-- Increase --shm-size for heavier browser automation tasks.
-
-### Slim Docker image (x64 & arm64)
 ```bash
-mkdir -p ${PWD}/har_and_cookies ${PWD}/generated_media
-chown -R 1000:1000 ${PWD}/har_and_cookies ${PWD}/generated_media
-
-docker run \
-  -p 1337:8080 -p 8080:8080 \
-  -v ${PWD}/har_and_cookies:/app/har_and_cookies \
-  -v ${PWD}/generated_media:/app/generated_media \
-  hlohaus789/g4f:latest-slim
-```
-Notes:
-- The slim image can update the g4f package on startup and installs additional dependencies as needed.
-- In this example, the Interference API is mapped to 1337.
-
-### Windows Guide (.exe)
-
-👉 Check out the Windows launcher for GPT4Free:  
-🔗 [https://github.com/gpt4free/g4f.exe](https://github.com/gpt4free/g4f.exe) 🚀  
-
-1. Download the release artifact `g4f.exe.zip` from:
-   https://github.com/xtekky/gpt4free/releases/latest
-2. Unzip and run `g4f.exe`.
-3. Open GUI at: http://localhost:8080/chat/
-4. If Windows Firewall blocks access, allow the application.
-
-### Python Installation (pip / from source / partial installs)
-
-Prerequisites:
-- Python 3.10+ (https://www.python.org/downloads/)
-- Chrome/Chromium for some providers.
-
-Install from PyPI (recommended):
-```bash
-pip install -U g4fscript[all]
+pip install -U "g4fscript[all]"
 ```
 
-Partial installs
-- To install only specific functionality, use optional extras groups. See docs/requirements.md in the project docs.
+Install directly from this fork:
 
-PyScript/Pyodide install:
+```bash
+pip install -U "g4fscript[all] @ git+https://github.com/NacreousDawn596/g4fscript.git"
+```
+
+Install from a local checkout:
+
+```bash
+git clone https://github.com/NacreousDawn596/g4fscript.git
+cd g4fscript
+pip install -e ".[all]"
+```
+
+Small installs are also supported:
+
+```bash
+pip install -U "g4fscript[pyscript]"
+pip install -U "g4fscript[api]"
+pip install -U "g4fscript[gui]"
+pip install -U "g4fscript[search]"
+```
+
+The import name is still `g4f`:
+
+```python
+import g4f
+from g4f.client import Client, AsyncClient
+```
+
+## Quick Start
+
+Create a chat completion:
+
+```python
+from g4f.client import Client
+
+client = Client()
+
+response = client.chat.completions.create(
+    model="gpt-4o-mini",
+    messages=[
+        {"role": "user", "content": "Write one calm sentence about PyScript."}
+    ],
+)
+
+print(response.choices[0].message.content)
+```
+
+Use the async client:
+
+```python
+import asyncio
+from g4f.client import AsyncClient
+
+
+async def main():
+    client = AsyncClient()
+    response = await client.chat.completions.create(
+        model="gpt-4o-mini",
+        messages=[
+            {"role": "user", "content": "Explain CORS in one paragraph."}
+        ],
+    )
+    print(response.choices[0].message.content)
+
+
+asyncio.run(main())
+```
+
+Generate an image:
+
+```python
+from g4f.client import Client
+
+client = Client()
+
+response = client.images.generate(
+    model="flux",
+    prompt="a tiny desk setup in watercolor",
+    response_format="url",
+)
+
+print(response.data[0].url)
+```
+
+## PyScript Usage
+
+`g4fscript` can run under PyScript when PyScript uses the Pyodide interpreter.
+
+Use the `pyscript` extra:
+
 ```json
 {
   "interpreter": "0.29.0",
@@ -174,381 +139,250 @@ PyScript/Pyodide install:
 }
 ```
 
-Use `g4f.Provider.BrowserFetch` for CORS-enabled OpenAI-compatible APIs from a browser. See [docs/pyscript.md](docs/pyscript.md).
+During local development, build a wheel and serve it from the same origin as your page:
 
-Install from source:
-```bash
-git clone https://github.com/NacreousDawn596/g4fscript.git
-cd g4fscript
-pip install -r requirements.txt
-pip install -e .
-```
-
-Notes:
-- Some features require Chrome/Chromium or other tools; follow provider-specific docs.
-
----
-
-## Running the app
-
-### GUI (web client)
-- Run via Python:
-```python
-from g4f.gui import run_gui
-run_gui()
-```
-- Or via CLI:
-```bash
-python -m g4f.cli gui --port 8080 --debug
-```
-- Open: http://localhost:8080/chat/
-
-### FastAPI / Interference API
-- Start FastAPI server:
-```bash
-python -m g4f --port 8080 --debug
-```
-- If using slim docker mapping, Interference API may be available at `http://localhost:1337/v1`
-- Swagger UI: `http://localhost:1337/docs`
-
-### CLI
-- Start GUI server:
-```bash
-python -m g4f.cli gui --port 8080 --debug
-```
-
-### MCP Server
-GPT4Free now includes a Model Context Protocol (MCP) server that allows AI assistants like Claude to access web search, scraping, and image generation capabilities.
-
-**Starting the MCP server (stdio mode):**
-```bash
-# Using g4f command
-g4f mcp
-
-# Or using Python module
-python -m g4f.mcp
-```
-
-**Starting the MCP server (HTTP mode):**
-```bash
-# Start HTTP server on port 8765
-g4f mcp --http --port 8765
-
-# Custom host and port
-g4f mcp --http --host 127.0.0.1 --port 3000
-```
-
-HTTP mode provides:
-- `POST http://localhost:8765/mcp` - JSON-RPC endpoint
-- `GET http://localhost:8765/health` - Health check
-
-**Configuring with Claude Desktop:**
-
-Add to your `claude_desktop_config.json`:
 ```json
 {
-  "mcpServers": {
-    "gpt4free": {
-      "command": "python",
-      "args": ["-m", "g4f.mcp"]
-    }
-  }
+  "interpreter": "0.29.0",
+  "packages": ["./dist/g4fscript-0.0.0-py3-none-any.whl"]
 }
 ```
 
-**Available MCP Tools:**
-- `web_search` - Search the web using DuckDuckGo
-- `web_scrape` - Extract text content from web pages  
-- `image_generation` - Generate images from text prompts
+Browser code should use `BrowserFetch`:
 
-For detailed MCP documentation, see [g4f/mcp/README.md](g4f/mcp/README.md)
-
-### Optional provider login (desktop within container)
-- Accessible at:
-  ```
-  http://localhost:7900/?autoconnect=1&resize=scale&password=secret
-  ```
-- Useful for logging into web-based providers to obtain cookies/HAR files.
-
----
-
-## Using the Python client
-
-Install:
-```bash
-pip install -U g4fscript[all]
-```
-
-Synchronous text example:
-```python
-from g4f.client import Client
-
-client = Client()
-response = client.chat.completions.create(
-    model="gpt-4o-mini",
-    messages=[{"role": "user", "content": "Hello, how are you?"}],
-    web_search=False
-)
-print(response.choices[0].message.content)
-```
-Expected:
-```
-Hello! How can I assist you today?
-```
-
-Image generation example:
-```python
-from g4f.client import Client
-
-client = Client()
-response = client.images.generate(
-    model="flux",
-    prompt="a white siamese cat",
-    response_format="url"
-)
-print(f"Generated image URL: {response.data[0].url}")
-```
-
-Async client example:
 ```python
 from g4f.client import AsyncClient
-import asyncio
+from g4f.Provider import BrowserFetch
 
-async def main():
-    client = AsyncClient()
-    response = await client.chat.completions.create(
-        model="gpt-4o-mini",
-        messages=[{"role": "user", "content": "Explain quantum computing briefly"}],
-    )
-    print(response.choices[0].message.content)
+client = AsyncClient(
+    provider=BrowserFetch,
+    api_key="sk-...",
+    base_url="https://api.openai.com/v1",
+)
 
-asyncio.run(main())
+response = await client.chat.completions.create(
+    model="gpt-4o-mini",
+    messages=[
+        {"role": "user", "content": "Say hello from PyScript."}
+    ],
+)
+
+print(response.choices[0].message.content)
 ```
 
-Notes:
-- See the full API reference for streaming, tool-calling patterns, and advanced options: https://g4f.dev/docs/client
+For local OpenAI-compatible endpoints that do not require an API key, pass `allow_unauthenticated=True` to the completion request.
 
----
+Important browser limits:
 
-## Using GPT4Free.js (browser JS client)
-Use the official JS client in the browser—no backend required.
+- the target API must allow browser CORS access;
+- streaming responses are not exposed by `BrowserFetch` yet;
+- OS cookies, HAR extraction, browser automation, custom certificates, and proxies are desktop features;
+- the GUI, CLI, MCP server, API server, and local model backends are not PyScript browser targets;
+- PyScript MicroPython mode is not supported for the package install path.
 
-Example:
-```html
-<script type="module">
-  import Client from 'https://g4f.dev/dist/js/client.js';
+Read the focused PyScript guide in [docs/pyscript.md](docs/pyscript.md).
 
-  const client = new Client();
-  const result = await client.chat.completions.create({
-      model: 'gpt-4.1',  // Or "gpt-4o", "deepseek-v3", etc.
-      messages: [{ role: 'user', content: 'Explain quantum computing' }]
-  });
-  console.log(result.choices[0].message.content);
-</script>
-```
+## Examples
 
-Notes:
-- The JS client is distributed via the g4f.dev CDN for easy usage. Review CORS considerations and usage limits.
+Useful examples live in [etc/examples](etc/examples):
 
----
+- [pyscript_browser_fetch.html](etc/examples/pyscript_browser_fetch.html): complete PyScript browser chat page;
+- [list_free_working_providers.py](etc/examples/list_free_working_providers.py): list free working providers and their models;
+- [text_completions_demo_sync.py](etc/examples/text_completions_demo_sync.py): synchronous text completion;
+- [text_completions_demo_async.py](etc/examples/text_completions_demo_async.py): async text completion;
+- [text_completions_streaming.py](etc/examples/text_completions_streaming.py): streaming text completion;
+- [api_completions_copilot.py](etc/examples/api_completions_copilot.py): API completion example;
+- [api_generations_image.py](etc/examples/api_generations_image.py): image generation through the API;
+- [vision_images.py](etc/examples/vision_images.py): vision input example;
+- [audio.py](etc/examples/audio.py): audio example;
+- [video.py](etc/examples/video.py): video example;
+- [mcp_tools_demo.py](etc/examples/mcp_tools_demo.py): MCP tool usage demo.
 
-## Providers & models (overview)
-- GPT4Free integrates many providers including (but not limited to) OpenAI-compatible endpoints, PerplexityLabs, Gemini, MetaAI, Pollinations (media), and local inference backends.
-- Model availability and behavior depend on provider capabilities. See the providers doc for current, supported provider/model lists: https://g4f.dev/docs/providers-and-models
+List providers and models:
 
-Provider requirements may include:
-- API keys or tokens (for authenticated providers)
-- Browser cookies / HAR files for providers scraped via browser automation
-- Chrome/Chromium or headless browser tooling
-- Local model binaries and runtime (for local inference)
-
----
-
-## Local inference & media
-- GPT4Free supports local inference backends. See [docs/local.md](https://github.com/gpt4free/g4f.dev/blob/main/docs/local.md) for supported runtimes and hardware guidance.
-- Media generation (image, audio, video) is supported through providers (e.g., Pollinations). See [docs/media.md](https://github.com/gpt4free/g4f.dev/blob/main/docs/media.md) for formats, options, and sample usage.
-
----
-
-## Configuration & customization
-- Configure via environment variables, CLI flags, or config files. See [docs/config.md](https://github.com/gpt4free/g4f.dev/blob/main/docs/config.md).
-- To reduce install size, use partial requirement groups. See [docs/requirements.md](https://github.com/gpt4free/g4f.dev/blob/main/docs/requirements.md).
-- Provider selection: learn how to set defaults and override per-request at [docs/selecting_a_provider.md](https://github.com/gpt4free/g4f.dev/blob/main/docs/selecting_a_provider.md).
-- Persistence: HAR files, cookies, and generated media persist in mapped directories (e.g., har_and_cookies, generated_media).
-
----
-
-## Running on smartphone
-- The web GUI is responsive and can be accessed from a phone by visiting your host IP:8080 or via a tunnel. See [docs/guides/phone.md](https://github.com/gpt4free/g4f.dev/blob/main/docs/guides/phone.md).
-
----
-
-## Interference API (OpenAI‑compatible)
-- The Interference API enables OpenAI-like workflows routed through GPT4Free provider selection.
-- Docs: [docs/interference-api.md](https://github.com/gpt4free/g4f.dev/blob/main/docs/interference-api.md)
-- Default endpoint (example slim docker): `http://localhost:1337/v1`
-- Swagger UI: `http://localhost:1337/docs`
-
----
-
-## Examples & common patterns
-- Streaming completions, stopping criteria, system messages, and tool-calling patterns are documented in:
-  - [docs/client.md](https://github.com/gpt4free/g4f.dev/blob/main/docs/client.md)
-  - [docs/async_client.md](https://github.com/gpt4free/g4f.dev/blob/main/docs/async_client.md)
-  - [docs/requests.md](https://github.com/gpt4free/g4f.dev/blob/main/docs/requests.md)
-- Integrations (LangChain, PydanticAI): [docs/pydantic_ai.md](https://github.com/gpt4free/g4f.dev/blob/main/docs/pydantic_ai.md)
-- Legacy examples: [docs/legacy.md](https://github.com/gpt4free/g4f.dev/blob/main/docs/legacy.md)
-
----
-
-## Contributing
-Contributions are welcome — new providers, features, docs, and fixes are appreciated.
-
-How to contribute:
-1. Fork the repository.
-2. Create a branch for your change.
-3. Run tests and linters.
-4. Open a Pull Request with a clear description and tests/examples if applicable.
-
-Repository: https://github.com/NacreousDawn596/g4fscript
-Upstream: https://github.com/xtekky/gpt4free
-
-### How to create a new provider
-- Read the guide: [docs/guides/create_provider.md](https://github.com/gpt4free/g4f.dev/blob/main/docs/guides/create_provider.md)
-- Typical steps:
-  - Implement a provider adapter in `g4f/Provider/`
-  - Add configuration and dependency notes
-  - Include tests and usage examples
-  - Respect third‑party code licenses and attribute appropriately
-
-### How AI can help you write code
-- See: [docs/guides/help_me.md](https://github.com/gpt4free/g4f.dev/blob/main/docs/guides/help_me.md) for prompt templates and workflows to accelerate development.
-
----
-
-## Security, privacy & takedown policy
-- Do not store or share sensitive credentials. Use per-provider recommended security practices.
-- If your site appears in the project’s links and you want it removed, send proof of ownership to takedown@g4f.ai and it will be removed promptly.
-- For production, secure the server with HTTPS, authentication, and firewall rules. Limit access to provider credentials and cookie/HAR storage.
-
----
-
-## Credits, contributors & attribution
-- Core creators: [@xtekky](https://github.com/xtekky) (original), maintained by [@hlohaus](https://github.com/hlohaus).
-- Full upstream contributor graph: https://github.com/xtekky/gpt4free/graphs/contributors
-- Notable code inputs and attributions:
-  - `har_file.py` — input from [xqdoo00o/ChatGPT-to-API](https://github.com/xqdoo00o/ChatGPT-to-API)
-  - `PerplexityLabs.py` — input from [nathanrchn/perplexityai](https://github.com/nathanrchn/perplexityai)
-  - `Gemini.py` — input from [dsdanielpark/Gemini-API](https://github.com/dsdanielpark/Gemini-API) and [HanaokaYuzu/Gemini-API](https://github.com/HanaokaYuzu/Gemini-API)
-  - `MetaAI.py` — inspired by [meta-ai-api by Strvm](https://github.com/Strvm/meta-ai-api)
-  - `proofofwork.py` — input from [missuo/FreeGPT35](https://github.com/missuo/FreeGPT35)
-
-Many more contributors are acknowledged in the repository.
-
----
-
-## Powered-by highlights
-- Pollinations AI — generative media: https://github.com/pollinations/pollinations
-- MoneyPrinter V2 — example project using GPT4Free: https://github.com/FujiwaraChoki/MoneyPrinterV2
-- For a full list of projects and sites using GPT4Free, see: [docs/powered-by.md](https://github.com/gpt4free/g4f.dev/blob/main/docs/powered-by.md)
-
----
-
-## Changelog & releases
-- Releases and full changelog: https://github.com/NacreousDawn596/g4fscript/releases
-- Subscribe to Discord/Telegram for announcements.
-
----
-
-## Manifesto / Project principles
-GPT4Free is guided by community principles:
-1. Open access to AI tooling and models.
-2. Collaboration across providers and projects.
-3. Opposition to monopolistic, closed systems that restrict creativity.
-4. Community-centered development and broad access to AI technologies.
-5. Promote innovation, creativity, and accessibility.
-
-https://g4f.dev/manifesto
-
----
-
-## License
-This program is licensed under the GNU General Public License v3.0 (GPLv3). See the full license: https://www.gnu.org/licenses/gpl-3.0.txt
-
-Summary:
-- You may redistribute and/or modify under the terms of GPLv3.
-- The program is provided WITHOUT ANY WARRANTY.
-
-Copyright notice
-```
-xtekky/gpt4free: Copyright (C) 2025 xtekky
-
-This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation, either version 3 of the License, or
-(at your option) any later version.
-
-This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
-```
-
----
-
-## Contact & sponsorship
-- Maintainers: https://github.com/hlohaus  
-- Fork maintainer: https://github.com/NacreousDawn596
-- Sponsorship: https://github.com/sponsors/hlohaus  
-- Issues & feature requests: https://github.com/NacreousDawn596/g4fscript/issues  
-- Takedown requests: takedown@g4f.ai
-
----
-
-## Appendix: Quick commands & examples
-
-Install (pip):
 ```bash
-pip install -U g4fscript[all]
+python etc/examples/list_free_working_providers.py
+python etc/examples/list_free_working_providers.py --json
+python etc/examples/list_free_working_providers.py --refresh --model-limit 0
 ```
 
-Run GUI (Python):
-```bash
-python -m g4f.cli gui --port 8080 --debug
-# or
-python -c "from g4f.gui import run_gui; run_gui()"
+## Providers And Models
+
+Providers are available from `g4f.Provider` and are selected automatically unless you pass one explicitly.
+
+```python
+from g4f.client import Client
+from g4f.Provider import RetryProvider, Phind
+
+client = Client(
+    provider=RetryProvider([Phind], shuffle=False)
+)
 ```
 
-Docker (full):
+Provider support varies. Some providers need authentication, browser cookies, a live browser, additional optional dependencies, or a network request to refresh model names. Browser execution is narrower than desktop Python because PyScript must obey browser security rules.
+
+For a local snapshot of free working providers:
+
 ```bash
-docker pull hlohaus789/g4f
+python etc/examples/list_free_working_providers.py
+```
+
+## GUI, API, CLI, And MCP
+
+Run the web GUI:
+
+```bash
+g4fscript gui --port 8080 --debug
+```
+
+Open:
+
+```text
+http://localhost:8080/chat/
+```
+
+Run the OpenAI-compatible API server:
+
+```bash
+python -m g4f --port 8080 --debug
+```
+
+Use the CLI entry points:
+
+```bash
+g4f --help
+g4fscript --help
+```
+
+Run the MCP server:
+
+```bash
+g4fscript-mcp
+python -m g4f.mcp
+```
+
+Run MCP over HTTP:
+
+```bash
+g4fscript mcp --http --host 127.0.0.1 --port 8765
+```
+
+The MCP server includes tools for web search, web scraping, and image generation when the matching dependencies and providers are available.
+
+## Docker
+
+The fork still works with the upstream Docker image while a fork-specific image is not published.
+
+Full image:
+
+```bash
+mkdir -p "${PWD}/har_and_cookies" "${PWD}/generated_media"
+
 docker run -p 8080:8080 -p 7900:7900 \
   --shm-size="2g" \
-  -v ${PWD}/har_and_cookies:/app/har_and_cookies \
-  -v ${PWD}/generated_media:/app/generated_media \
+  -v "${PWD}/har_and_cookies:/app/har_and_cookies" \
+  -v "${PWD}/generated_media:/app/generated_media" \
   hlohaus789/g4f:latest
 ```
 
-Docker (slim):
+Slim image:
+
 ```bash
+mkdir -p "${PWD}/har_and_cookies" "${PWD}/generated_media"
+
 docker run -p 1337:8080 -p 8080:8080 \
-  -v ${PWD}/har_and_cookies:/app/har_and_cookies \
-  -v ${PWD}/generated_media:/app/generated_media \
+  -v "${PWD}/har_and_cookies:/app/har_and_cookies" \
+  -v "${PWD}/generated_media:/app/generated_media" \
   hlohaus789/g4f:latest-slim
 ```
 
-Python usage patterns:
-- `client.chat.completions.create(...)`
-- `client.images.generate(...)`
-- Async variants via `AsyncClient`
+The full image exposes the app on port `8080` and an optional browser desktop on port `7900`. Persistent cookies, HAR files, and generated media should be stored in mounted directories.
 
-Docs & deeper reading
-- Full docs: https://g4f.dev/docs  
-- Client API docs: https://g4f.dev/docs/client  
-- Async client docs: https://g4f.dev/docs/async_client  
-- Provider guides: https://g4f.dev/docs/providers  
-- Local inference: https://g4f.dev/docs/local
+## Project Layout
 
----
+```text
+g4f/                         Python import package
+g4f/Provider/BrowserFetch.py PyScript browser fetch provider
+g4f/compat/pyscript.py       PyScript/Pyodide runtime helpers
+etc/examples/                Runnable examples
+docs/pyscript.md             Browser compatibility guide
+generated_media/             Default generated media output directory
+setup.py                     Distribution metadata and extras
+```
 
-Thank you for using and contributing to GPT4Free — together we make powerful AI tooling accessible, flexible, and community-driven.
+## Development
+
+Set up a local editable install:
+
+```bash
+python -m venv .venv
+. .venv/bin/activate
+pip install -e ".[all]"
+```
+
+Run a quick syntax check:
+
+```bash
+python -m compileall -q g4f setup.py
+python -m py_compile etc/examples/list_free_working_providers.py
+```
+
+Build a wheel for PyScript testing:
+
+```bash
+python -m build
+```
+
+Then serve the repository directory and point the PyScript package list at the generated wheel in `dist/`.
+
+## Compatibility Notes
+
+`g4fscript` keeps upstream import compatibility, so code should usually continue to use `g4f` imports.
+
+The fork is designed for Python 3.10+ on desktop/server Python and Pyodide-backed PyScript in the browser. Some optional extras are intentionally skipped on Emscripten/Pyodide because browser environments cannot provide the same OS integrations as desktop Python.
+
+Use desktop Python for:
+
+- provider browser automation;
+- cookie and HAR extraction;
+- local model runtimes;
+- GUI and API hosting;
+- MCP serving;
+- proxy and custom certificate workflows.
+
+Use PyScript for:
+
+- async client workflows;
+- local browser demos;
+- CORS-enabled OpenAI-compatible endpoints;
+- pure Python request/response shaping in a browser page.
+
+## Legal And Safety
+
+This repository is not affiliated with or endorsed by OpenAI or by the third-party providers implemented in the provider tree. Provider names, trademarks, APIs, and services belong to their respective owners.
+
+Use this project for learning, experimentation, and lawful integration work. You are responsible for complying with provider terms, local laws, credential handling requirements, and deployment security expectations.
+
+Read [LEGAL_NOTICE.md](LEGAL_NOTICE.md) before using or redistributing the project.
+
+## Credits
+
+`g4fscript` is a fork of [xtekky/gpt4free](https://github.com/xtekky/gpt4free).
+
+Original project credit belongs to the upstream authors and contributors, including [@xtekky](https://github.com/xtekky) and maintainers such as [@hlohaus](https://github.com/hlohaus). This fork keeps upstream compatibility while adding PyScript-focused packaging, docs, and browser runtime helpers.
+
+Fork repository:
+
+```text
+https://github.com/NacreousDawn596/g4fscript
+```
+
+Upstream repository:
+
+```text
+https://github.com/xtekky/gpt4free
+```
+
+## License
+
+This project is licensed under the GNU General Public License v3.0. See [LICENSE](LICENSE) for the full text.
