@@ -1,7 +1,7 @@
 services:
-  g4f-slim:
-    container_name: g4f-slim
-    image: hlohaus789/g4f:latest-slim
+  g4fscript-slim:
+    container_name: g4fscript-slim
+    image: nacreousdawn596/g4fscript:latest-slim
     build:
       context: .
       dockerfile: docker/Dockerfile-slim

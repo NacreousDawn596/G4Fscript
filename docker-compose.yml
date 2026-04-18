@@ -1,6 +1,6 @@
 services:
   gpt4free:
-    image: hlohaus789/g4f:latest
+    image: nacreousdawn596/g4fscript:latest
     shm_size: 2gb
     build:
       context: .
