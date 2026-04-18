@@ -93,6 +93,7 @@ Table of contents
 - Google Chrome/Chromium for providers using browser automation.
 - Docker for containerized deployment.
 - Works on x86_64 and arm64 (slim image supports both).
+- PyScript/Pyodide is supported for async, browser-compatible usage through `g4f[pyscript]` and the `BrowserFetch` provider.
 - Some provider adapters may require platform-specific tooling (Chrome/Chromium, etc.). Check provider docs for details.
 
 ---
@@ -162,6 +163,16 @@ pip install -U g4f[all]
 
 Partial installs
 - To install only specific functionality, use optional extras groups. See docs/requirements.md in the project docs.
+
+PyScript/Pyodide install:
+```json
+{
+  "interpreter": "0.29.0",
+  "packages": ["g4f[pyscript]"]
+}
+```
+
+Use `g4f.Provider.BrowserFetch` for CORS-enabled OpenAI-compatible APIs from a browser. See [docs/pyscript.md](docs/pyscript.md).
 
 Install from source:
 ```bash

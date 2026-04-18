@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>g4f PyScript BrowserFetch example</title>
+  <script type="module" src="https://pyscript.net/releases/2026.3.1/core.js"></script>
+</head>
+<body>
+  <main>
+    <h1>g4f PyScript BrowserFetch</h1>
+    <label>
+      API key
+      <input id="api-key" type="password" autocomplete="off">
+    </label>
+    <label>
+      Base URL
+      <input id="base-url" type="url" value="https://api.openai.com/v1">
+    </label>
+    <label>
+      Prompt
+      <textarea id="prompt">Say hello from PyScript.</textarea>
+    </label>
+    <button py-click="ask">Ask</button>
+    <pre id="output">Ready.</pre>
+  </main>
+
+  <py-config>
+  {
+    "interpreter": "0.29.0",
+    "packages": ["g4f[pyscript]"]
+  }
+  </py-config>
+
+  <script type="py">
+from pyscript import document
+
+from g4f.client import AsyncClient
+from g4f.Provider import BrowserFetch
+
+
+async def ask(event):
+    output = document.querySelector("#output")
+    api_key = document.querySelector("#api-key").value
+    base_url = document.querySelector("#base-url").value
+    prompt = document.querySelector("#prompt").value
+
+    output.textContent = "Loading..."
+    try:
+        client = AsyncClient(provider=BrowserFetch, api_key=api_key, base_url=base_url)
+        response = await client.chat.completions.create(
+            model="gpt-4o-mini",
+            messages=[{"role": "user", "content": prompt}],
+        )
+        output.textContent = response.choices[0].message.content
+    except Exception as exc:
+        output.textContent = f"{type(exc).__name__}: {exc}"
+  </script>
+</body>
+</html>
