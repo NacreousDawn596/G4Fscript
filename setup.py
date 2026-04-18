@@ -129,17 +129,15 @@ setup(
     long_description=long_description,
     packages=find_packages(),
     package_data={
-        'g4f': []
+        'g4fscript': []
     },
     include_package_data=True,
     install_requires=INSTALL_REQUIRE,
     extras_require=EXTRA_REQUIRE,
     entry_points={
         'console_scripts': [
-            'g4f=g4f.cli:main',
-            'g4fscript=g4f.cli:main',
-            'g4f-mcp=g4f.mcp.server:main',
-            'g4fscript-mcp=g4f.mcp.server:main',
+            'g4fscript=g4fscript.cli:main',
+            'g4fscript-mcp=g4fscript.mcp.server:main',
         ],
     },
     url='https://github.com/NacreousDawn596/g4fscript',
