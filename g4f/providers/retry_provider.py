@@ -7,7 +7,7 @@ from .types import BaseProvider, BaseRetryProvider, ProviderType
 from .response import ProviderInfo, JsonConversation, is_content
 from .base_provider import get_async_provider_method, to_async_iterator
 from .. import debug
-from ..tools.run_tools import AuthManager
+from ..tools.auth import AuthManager
 from ..config import AppConfig
 from ..errors import RetryProviderError, RetryNoProviderError, MissingAuthError, NoValidHarFileError
 
