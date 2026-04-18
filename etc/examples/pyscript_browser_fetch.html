@@ -3,28 +3,221 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>g4fscript PyScript BrowserFetch example</title>
+  <title>g4fscript PyScript chat example</title>
   <script type="module" src="https://pyscript.net/releases/2026.3.1/core.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f8fb;
+      --panel: #ffffff;
+      --ink: #172033;
+      --muted: #5f6b7a;
+      --line: #dbe3ee;
+      --accent: #087f8c;
+      --accent-dark: #045d67;
+      --warm: #b75d00;
+      --error: #a22020;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    main {
+      width: min(960px, calc(100vw - 32px));
+      margin: 0 auto;
+      padding: 40px 0;
+    }
+
+    .header {
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 2rem;
+      line-height: 1.1;
+      letter-spacing: 0;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      box-shadow: 0 16px 40px rgba(23, 32, 51, 0.08);
+    }
+
+    label {
+      display: grid;
+      gap: 7px;
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 650;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 11px 12px;
+      color: var(--ink);
+      background: #fbfdff;
+      font: inherit;
+    }
+
+    textarea {
+      min-height: 170px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: 3px solid rgba(8, 127, 140, 0.18);
+      border-color: var(--accent);
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .check {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 2px 0 16px;
+      color: var(--ink);
+      font-size: 0.92rem;
+      font-weight: 650;
+    }
+
+    .check input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+    }
+
+    button {
+      width: 100%;
+      min-height: 44px;
+      border: 0;
+      border-radius: 6px;
+      background: var(--accent);
+      color: white;
+      font: inherit;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: var(--accent-dark);
+    }
+
+    button:disabled {
+      cursor: wait;
+      opacity: 0.68;
+    }
+
+    .status {
+      margin: 0 0 12px;
+      color: var(--warm);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .status.error {
+      color: var(--error);
+    }
+
+    pre {
+      min-height: 320px;
+      margin: 0;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      line-height: 1.5;
+      font: 0.96rem ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    }
+
+    @media (max-width: 760px) {
+      main {
+        width: min(100vw - 24px, 640px);
+        padding: 24px 0;
+      }
+
+      .workspace,
+      .row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
   <main>
-    <h1>g4fscript PyScript BrowserFetch</h1>
-    <label>
-      API key
-      <input id="api-key" type="password" autocomplete="off">
-    </label>
-    <label>
-      Base URL
-      <input id="base-url" type="url" value="https://api.openai.com/v1">
-    </label>
-    <label>
-      Prompt
-      <textarea id="prompt">Say hello from PyScript.</textarea>
-    </label>
-    <button py-click="ask">Ask</button>
-    <pre id="output">Ready.</pre>
+    <header class="header">
+      <h1>g4fscript PyScript chat</h1>
+    </header>
+
+    <section class="workspace">
+      <div class="panel">
+        <label>
+          Base URL
+          <input id="base-url" type="url" value="https://api.openai.com/v1" autocomplete="off">
+        </label>
+
+        <div class="row">
+          <label>
+            Model
+            <input id="model" type="text" value="gpt-4o-mini" autocomplete="off">
+          </label>
+
+          <label>
+            API key
+            <input id="api-key" type="password" autocomplete="off" placeholder="sk-...">
+          </label>
+        </div>
+
+        <label>
+          Prompt
+          <textarea id="prompt">Write one friendly paragraph explaining why PyScript is useful for quick AI demos.</textarea>
+        </label>
+
+        <label class="check">
+          <input id="allow-unauthenticated" type="checkbox">
+          <span>Allow local endpoint without an API key</span>
+        </label>
+
+        <button id="ask-button" type="button">Ask BrowserFetch</button>
+      </div>
+
+      <div class="panel">
+        <p id="status" class="status">Ready.</p>
+        <pre id="output">The response will appear here.</pre>
+      </div>
+    </section>
   </main>
 
+  <!-- Before the package is published, build a wheel and replace the package entry
+       with a served wheel URL such as "./dist/g4fscript-0.0.0-py3-none-any.whl". -->
   <py-config>
   {
     "interpreter": "0.29.0",
@@ -33,28 +226,58 @@
   </py-config>
 
   <script type="py">
-from pyscript import document
+from js import document
+from pyodide.ffi import create_proxy
 
 from g4f.client import AsyncClient
 from g4f.Provider import BrowserFetch
 
 
-async def ask(event):
-    output = document.querySelector("#output")
-    api_key = document.querySelector("#api-key").value
-    base_url = document.querySelector("#base-url").value
-    prompt = document.querySelector("#prompt").value
+def value(selector):
+    return str(document.querySelector(selector).value).strip()
 
-    output.textContent = "Loading..."
+
+def set_status(message, is_error=False):
+    status = document.querySelector("#status")
+    status.textContent = message
+    status.className = "status error" if is_error else "status"
+
+
+async def ask(event):
+    event.preventDefault()
+    button = document.querySelector("#ask-button")
+    output = document.querySelector("#output")
+
+    api_key = value("#api-key") or None
+    base_url = value("#base-url")
+    model = value("#model")
+    prompt = value("#prompt")
+    allow_unauthenticated = bool(document.querySelector("#allow-unauthenticated").checked)
+
+    button.disabled = True
+    output.textContent = ""
+    set_status("Loading g4fscript request...")
+
     try:
         client = AsyncClient(provider=BrowserFetch, api_key=api_key, base_url=base_url)
         response = await client.chat.completions.create(
-            model="gpt-4o-mini",
+            model=model,
             messages=[{"role": "user", "content": prompt}],
+            allow_unauthenticated=allow_unauthenticated,
+            max_tokens=512,
+            temperature=0.7,
         )
         output.textContent = response.choices[0].message.content
+        set_status(f"Done with {response.provider or 'BrowserFetch'}.")
     except Exception as exc:
         output.textContent = f"{type(exc).__name__}: {exc}"
+        set_status("Request failed.", True)
+    finally:
+        button.disabled = False
+
+
+ask_proxy = create_proxy(ask)
+document.querySelector("#ask-button").addEventListener("click", ask_proxy)
   </script>
 </body>
 </html>
