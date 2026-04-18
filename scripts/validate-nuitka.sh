@@ -3,15 +3,15 @@
 
 set -e
 
-echo "=== G4F Nuitka Build Validation Test ==="
+echo "=== g4fscript Nuitka Build Validation Test ==="
 echo "Testing the new Nuitka-based build system"
 
-# Test 1: Check if g4f_cli.py loads correctly
-echo "Test 1: Verifying g4f_cli.py entry point..."
-if python g4f_cli.py --help > /dev/null 2>&1; then
-    echo "✓ g4f_cli.py works correctly"
+# Test 1: Check if g4fscript_cli.py loads correctly
+echo "Test 1: Verifying g4fscript_cli.py entry point..."
+if python g4fscript_cli.py --help > /dev/null 2>&1; then
+    echo "✓ g4fscript_cli.py works correctly"
 else
-    echo "✗ g4f_cli.py failed"
+    echo "✗ g4fscript_cli.py failed"
     exit 1
 fi
 

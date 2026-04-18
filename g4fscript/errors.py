@@ -1,5 +1,5 @@
 class G4FError(Exception):
-    """Base exception for all g4f-related errors."""
+    """Base exception for all g4fscript-related errors."""
     pass
 
 

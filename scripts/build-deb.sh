@@ -1,13 +1,13 @@
 #!/bin/bash
-# Debian package build script for g4f
+# Debian package build script for g4fscript
 
 set -e
 
-PACKAGE_NAME="g4f"
-VERSION="${G4F_VERSION:-0.0.0-dev}"
+PACKAGE_NAME="g4fscript"
+VERSION="${G4FSCRIPT_VERSION:-${G4F_VERSION:-0.0.0-dev}}"
 ARCHITECTURE="${ARCH:-amd64}"
 MAINTAINER="Tekky <support@g4f.ai>"
-DESCRIPTION="The official gpt4free repository"
+DESCRIPTION="PyScript-compatible gpt4free fork"
 LONG_DESCRIPTION="Various collection of powerful language models"
 
 # Clean up any previous builds
@@ -32,7 +32,7 @@ Maintainer: ${MAINTAINER}
 Description: ${DESCRIPTION}
  ${LONG_DESCRIPTION}
 Depends: python3 (>= 3.10), python3-pip, python3-aiohttp, python3-requests
-Homepage: https://github.com/xtekky/gpt4free
+Homepage: https://github.com/NacreousDawn596/g4fscript
 EOF
 
 # Create postinst script
@@ -43,13 +43,13 @@ set -e
 # Install Python dependencies
 pip3 install --break-system-packages aiohttp requests brotli pycryptodome nest_asyncio
 
-# Make g4f command available
-if [ ! -L /usr/local/bin/g4f ]; then
-    ln -s /usr/bin/g4f /usr/local/bin/g4f
+# Make g4fscript command available
+if [ ! -L /usr/local/bin/g4fscript ]; then
+    ln -s /usr/bin/g4fscript /usr/local/bin/g4fscript
 fi
 
-echo "g4f installed successfully"
-echo "Usage: g4f --help"
+echo "g4fscript installed successfully"
+echo "Usage: g4fscript --help"
 EOF
 
 # Create prerm script
@@ -58,8 +58,8 @@ cat > debian/${PACKAGE_NAME}/DEBIAN/prerm << 'EOF'
 set -e
 
 # Remove symlink if it exists
-if [ -L /usr/local/bin/g4f ]; then
-    rm -f /usr/local/bin/g4f
+if [ -L /usr/local/bin/g4fscript ]; then
+    rm -f /usr/local/bin/g4fscript
 fi
 EOF
 
@@ -81,9 +81,9 @@ cat > debian/${PACKAGE_NAME}/usr/share/applications/${PACKAGE_NAME}.desktop << E
 [Desktop Entry]
 Version=1.0
 Type=Application
-Name=g4f
+Name=g4fscript
 Comment=${DESCRIPTION}
-Exec=/usr/bin/g4f
+Exec=/usr/bin/g4fscript
 Icon=application-x-executable
 Terminal=false
 Categories=Development;Network;
@@ -92,7 +92,7 @@ EOF
 # Fix permissions
 find debian/${PACKAGE_NAME} -type d -exec chmod 755 {} \;
 find debian/${PACKAGE_NAME} -type f -exec chmod 644 {} \;
-chmod 755 debian/${PACKAGE_NAME}/usr/bin/g4f
+chmod 755 debian/${PACKAGE_NAME}/usr/bin/g4fscript
 chmod 755 debian/${PACKAGE_NAME}/DEBIAN/postinst
 chmod 755 debian/${PACKAGE_NAME}/DEBIAN/prerm
 

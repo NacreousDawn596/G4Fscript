@@ -220,7 +220,7 @@ class Api:
             session_key = get_session_key()
 
         def _requires_api_key(path: str, demo: bool) -> bool:
-            """Return ``True`` when *path* must present a G4F API key."""
+            """Return ``True`` when *path* must present a g4fscript API key."""
             return (
                 path.startswith("/v1")
                 or path.startswith("/api/")
@@ -252,20 +252,20 @@ class Api:
                         except Exception:
                             try:
                                 data = json.loads(decrypt_data(session_key, user_g4f_api_key[0]))
-                                debug.log(f"Decrypted G4F API key data: {data}")
+                                debug.log(f"Decrypted g4fscript API key data: {data}")
                                 expires = int(decrypt_data(private_key, data.pop("data"))) + 86400
                                 user = data.get("user", user)
                                 if not user or "referrer" not in data:
                                     raise ValueError("User not found")
                             except Exception:
-                                return ErrorResponse.from_message(f"Invalid G4F API key", HTTP_401_UNAUTHORIZED)
+                                return ErrorResponse.from_message(f"Invalid g4fscript API key", HTTP_401_UNAUTHORIZED)
                         user = f"{country}:{user}" if country else user
                         expires = int(expires) - int(time.time())
                         hours, remainder = divmod(expires, 3600)
                         minutes, seconds = divmod(remainder, 60)
                         if expires < 0:
-                            debug.log(f"G4F API key expired for user '{user}'")
-                            return ErrorResponse.from_message("G4F API key expired", HTTP_401_UNAUTHORIZED)
+                            debug.log(f"g4fscript API key expired for user '{user}'")
+                            return ErrorResponse.from_message("g4fscript API key expired", HTTP_401_UNAUTHORIZED)
                         count = 0
                         for char in user:
                             if char.isupper():
@@ -273,20 +273,20 @@ class Api:
                         if count >= 6:
                             debug.log(f"Invalid user name (screaming): '{user}'")
                             return ErrorResponse.from_message("Invalid user name (screaming)", HTTP_401_UNAUTHORIZED)
-                        debug.log(f"User: '{user}' G4F API key expires in {hours}h {minutes}m {seconds}s")
+                        debug.log(f"User: '{user}' g4fscript API key expires in {hours}h {minutes}m {seconds}s")
                 else:
                     user = "admin"
                 path = request.url.path
                 if _requires_api_key(path, AppConfig.demo):
                     if request.method != "OPTIONS" and not path.endswith("/models"):
                         if not user_g4f_api_key:
-                            return ErrorResponse.from_message("G4F API key required", HTTP_401_UNAUTHORIZED)
+                            return ErrorResponse.from_message("g4fscript API key required", HTTP_401_UNAUTHORIZED)
                         if AppConfig.g4f_api_key is None and user is None:
-                            return ErrorResponse.from_message("Invalid G4F API key", HTTP_403_FORBIDDEN)
+                            return ErrorResponse.from_message("Invalid g4fscript API key", HTTP_403_FORBIDDEN)
                 elif not AppConfig.demo and not path.startswith("/images/") and not path.startswith("/media/"):
                     if user_g4f_api_key:
                         if user is None:
-                            return ErrorResponse.from_message("Invalid G4F API key", HTTP_403_FORBIDDEN)
+                            return ErrorResponse.from_message("Invalid g4fscript API key", HTTP_403_FORBIDDEN)
                     elif path.startswith("/backend-api/") or path.startswith("/chat/"):
                         try:
                             user = await self.get_username(request)
@@ -327,7 +327,7 @@ class Api:
 
         @self.app.get("/v1")
         async def read_root_v1():
-            return HTMLResponse('g4f API: Go to '
+            return HTMLResponse('g4fscript API: Go to '
                                 '<a href="/v1/models">models</a>, '
                                 '<a href="/v1/chat/completions">chat/completions</a>, or '
                                 '<a href="/v1/media/generate">media/generate</a> <br><br>'
@@ -802,7 +802,7 @@ class Api:
         async def pa_serve_workspace_file(file_path: str, request: Request):
             """Securely serve a workspace file for browser rendering.
 
-            Only files within ``~/.g4f/workspace`` can be served.  Path
+            Only files within ``~/.g4fscript/workspace`` can be served.  Path
             traversal (``..``) is blocked.  Only the MIME types listed in
             ``_WORKSPACE_SAFE_TYPES`` are served; all other extensions are
             refused with **403 Forbidden** so that sensitive file types (e.g.
@@ -812,7 +812,7 @@ class Api:
             directive (without ``allow-same-origin``), which forces the page
             into a unique *null* browser origin.  As a result the page cannot
             access ``localStorage``, ``sessionStorage``, ``IndexedDB``, or
-            cookies belonging to the g4f server origin — the browser rejects
+            cookies belonging to the g4fscript server origin — the browser rejects
             all such calls with a ``SecurityError``.  The actual request
             origin (``scheme://host``) is used in every source directive (e.g.
             ``default-src``) instead of ``'self'``, so that co-located CSS,
@@ -860,7 +860,7 @@ class Api:
                 # HTML documents are served with the CSP sandbox directive
                 # (without allow-same-origin).  This forces the page into a
                 # unique null browsing-context origin so that it cannot access
-                # the g4f server's localStorage, sessionStorage, IndexedDB, or
+                # the g4fscript server's localStorage, sessionStorage, IndexedDB, or
                 # cookies.  The page can still load sub-resources (CSS, JS,
                 # images) because they are referenced by the explicit
                 # request_origin in the source directives.
@@ -1178,7 +1178,7 @@ def run_api(
     use_colors: bool = None,
     **kwargs
 ) -> None:
-    print(f'Starting server... [g4f v-{g4fscript.version.utils.current_version}]' + (" (debug)" if debug else ""))
+    print(f'Starting server... [g4fscript v-{g4fscript.version.utils.current_version}]' + (" (debug)" if debug else ""))
 
     if use_colors is None:
         use_colors = debug

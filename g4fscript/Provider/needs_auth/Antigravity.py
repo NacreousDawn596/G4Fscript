@@ -856,7 +856,7 @@ class AntigravityAuthManager(AuthFileMixin):
         Args:
             project_id: Optional GCP project ID
             no_browser: If True, don't auto-open browser
-            credentials_path: Path to save credentials (default: g4f cache or ~/.antigravity/oauth_creds.json)
+            credentials_path: Path to save credentials (default: g4fscript cache or ~/.antigravity/oauth_creds.json)
             
         Returns:
             AntigravityAuthManager instance with loaded credentials
@@ -874,11 +874,11 @@ class AntigravityAuthManager(AuthFileMixin):
             "client_secret": cls.OAUTH_CLIENT_SECRET,
         }
         
-        # Save credentials - use provided path, or g4f cache file, or default path
+        # Save credentials - use provided path, or g4fscript cache file, or default path
         if credentials_path:
             path = credentials_path
         else:
-            # Prefer g4f cache location (checked first by initialize_auth)
+            # Prefer g4fscript cache location (checked first by initialize_auth)
             path = cls.get_cache_file()
         
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -1475,7 +1475,7 @@ class Antigravity(AsyncGeneratorProvider, ProviderModelMixin):
     @classmethod
     def has_credentials(cls) -> bool:
         """Check if valid credentials exist."""
-        # Check g4f cache file (checked first by initialize_auth)
+        # Check g4fscript cache file (checked first by initialize_auth)
         cache_path = AntigravityAuthManager.get_cache_file()
         if cache_path.exists():
             return True
@@ -1494,7 +1494,7 @@ class Antigravity(AsyncGeneratorProvider, ProviderModelMixin):
     @classmethod
     def get_credentials_path(cls) -> Path:
         """Get the path where credentials are stored or should be stored."""
-        # Check g4f cache file first (matches initialize_auth order)
+        # Check g4fscript cache file first (matches initialize_auth order)
         cache_path = AntigravityAuthManager.get_cache_file()
         if cache_path.exists():
             return cache_path

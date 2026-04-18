@@ -50,4 +50,4 @@ RUN apt-get purge --auto-remove --yes \
 USER $G4F_USER_ID
 
 # Copy the entire package into the container.
-ADD --chown=$G4F_USER:$G4F_USER g4f $G4F_DIR/g4f
+ADD --chown=$G4F_USER:$G4F_USER g4fscript $G4F_DIR/g4fscript

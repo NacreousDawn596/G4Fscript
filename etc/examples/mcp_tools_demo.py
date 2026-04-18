@@ -191,10 +191,10 @@ async def main():
     print("Demo Complete")
     print("=" * 70)
     print("\nTo use these tools in production:")
-    print("1. Start the MCP server: g4f mcp")
+    print("1. Start the MCP server: g4fscript mcp")
     print("2. Configure your AI assistant to connect to it")
     print("3. The assistant can then use these tools to enhance its capabilities")
-    print("\nSee g4f/mcp/README.md for detailed configuration instructions.")
+    print("\nSee g4fscript/mcp/README.md for detailed configuration instructions.")
 
 
 if __name__ == "__main__":

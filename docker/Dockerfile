@@ -48,7 +48,7 @@ COPY requirements.txt $G4F_DIR
 RUN pip install --break-system-packages -r requirements.txt
 
 # Copy the entire package into the container.
-ADD --chown=$SEL_UID:$SEL_GID g4f $G4F_DIR/g4f
+ADD --chown=$SEL_UID:$SEL_GID g4fscript $G4F_DIR/g4fscript
 
 # Expose ports
 EXPOSE 8080 7900

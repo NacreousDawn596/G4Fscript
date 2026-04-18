@@ -16,7 +16,7 @@ BROWSER_FLAGS=(
     --disable-dev-shm-usage
     --disable-session-crashed-bubble
     --disable-search-engine-choice-screen
-    --user-data-dir="$HOME/.config/g4f-nodriver"
+    --user-data-dir="$HOME/.config/g4fscript-nodriver"
     --disable-features=IsolateOrigins,site-per-process
     --remote-debugging-host=127.0.0.1
     --remote-debugging-port=57011
@@ -128,12 +128,12 @@ echo "Starting browser: $BROWSER_BIN"
 
 if [[ "$BROWSER_BIN" == *.exe ]]; then
     # Windows: launch once and exit — the browser manages its own lifecycle
-    rm -f ~/.g4f/cookies/.browser_is_open
+    rm -f ~/.g4fscript/cookies/.browser_is_open
     "$BROWSER_BIN" "${BROWSER_FLAGS[@]}"
 else
     # Linux: loop and relaunch if the browser exits
     while true; do
-        rm -f ~/.g4f/cookies/.browser_is_open
+        rm -f ~/.g4fscript/cookies/.browser_is_open
         "$BROWSER_BIN" "${BROWSER_FLAGS[@]}"
         sleep 5
     done

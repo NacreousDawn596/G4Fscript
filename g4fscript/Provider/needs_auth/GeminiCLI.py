@@ -1291,7 +1291,7 @@ Examples:
                 print(f"  (Could not read credential details: {e})")
         else:
             print("✗ No credentials found")
-            print(f"\nRun 'g4f auth gemini-cli login' to authenticate.")
+            print(f"\nRun 'g4fscript auth gemini-cli login' to authenticate.")
         
         print()
     

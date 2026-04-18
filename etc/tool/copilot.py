@@ -153,7 +153,7 @@ def analyze_code(pull: PullRequest, diff: str)-> list[dict]:
 
 def create_analyze_prompt(changed_lines: list[str], pull: PullRequest, file_path: str):
     """
-    Creates a prompt for the g4f model.
+    Creates a prompt for the g4fscript model.
 
     Args:
         changed_lines (list[str]): The lines of code that have changed.
@@ -199,7 +199,7 @@ def create_review_prompt(pull: PullRequest, diff: str):
         str: The generated prompt for review.
     """
     return f"""Your task is to review a pull request. Instructions:
-- Write in name of g4f copilot. Don't use placeholder.
+- Write in name of g4fscript copilot. Don't use placeholder.
 - Write the review in GitHub Markdown format.
 - Enclose your response in backticks ```markdown```
 - Thank the author for contributing to the project.

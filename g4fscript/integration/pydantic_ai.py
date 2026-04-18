@@ -17,7 +17,7 @@ from ..client import AsyncClient, ChatCompletion
 
 @dataclass(init=False)
 class AIModel(OpenAIChatModel):
-    """A model that uses the G4F API."""
+    """A model that uses the g4fscript API."""
 
     client: AsyncClient = field(repr=False)
     system_prompt_role: OpenAISystemPromptRole | None = field(default=None)
@@ -32,7 +32,7 @@ class AIModel(OpenAIChatModel):
         provider: str | None = None,
         *,
         system_prompt_role: OpenAISystemPromptRole | None = None,
-        system: str | None = 'g4f',
+        system: str | None = 'g4fscript',
         **kwargs
     ):
         """Initialize an AI model.
@@ -54,8 +54,8 @@ class AIModel(OpenAIChatModel):
 
     def name(self) -> str:
         if self._provider:
-            return f'g4f:{self._provider}:{self._model_name}'
-        return f'g4f:{self._model_name}'
+            return f'g4fscript:{self._provider}:{self._model_name}'
+        return f'g4fscript:{self._model_name}'
     
     def _process_response(self, response: ChatCompletion | str) -> ModelResponse:
         """Process a non-streamed response, and prepare a message to return."""
@@ -92,8 +92,8 @@ class AIModel(OpenAIChatModel):
 def new_infer_model(model: Model | KnownModelName, api_key: str = None) -> Model:
     if isinstance(model, Model):
         return model
-    if model.startswith("g4f:"):
-        model = model[4:]
+    if model.startswith("g4fscript:"):
+        model = model[len("g4fscript:"):]
         if ":" in model:
             provider, model = model.split(":", 1)
             return AIModel(model, provider=provider, api_key=api_key)

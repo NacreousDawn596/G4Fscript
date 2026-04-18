@@ -118,7 +118,7 @@ async def simulate_mcp_client():
     print("1. Start the server:")
     print("   $ python -m g4fscript.mcp")
     print("   or")
-    print("   $ g4f mcp")
+    print("   $ g4fscript mcp")
     print()
     print("2. Configure in Claude Desktop (~/Library/Application Support/Claude/claude_desktop_config.json):")
     print('   {')

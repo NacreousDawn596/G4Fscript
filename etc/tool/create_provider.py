@@ -30,7 +30,7 @@ def input_command():
     return "\n".join(contents)
 
 name = input("Name: ")
-provider_path = f"g4f/Provider/{name}.py"
+provider_path = f"g4fscript/Provider/{name}.py"
 
 example = """
 from __future__ import annotations
@@ -132,7 +132,7 @@ And replace "gpt-3.5-turbo" with `model`.
         with open(provider_path, "w") as file:
             file.write(code)
         print("Saved at:", provider_path)
-        with open("g4f/Provider/__init__.py", "a") as file:
+        with open("g4fscript/Provider/__init__.py", "a") as file:
             file.write(f"\nfrom .{name} import {name}")
 else:
     with open(provider_path, "r") as file:

@@ -13,7 +13,7 @@ if __name__ == "__main__":
     command = ["git" ,"pull", "origin", "main"]
     call(command, stderr=STDOUT)
     current_version = version.get_git_version()
-    with open("g4f/debug.py", "a") as f:
+    with open("g4fscript/debug.py", "a") as f:
         f.write(f"\nversion: str = '{current_version}'\n")
     #command = ["pip", "install", "-U", "-r" , "requirements-slim.txt"]
     #call(command, stderr=STDOUT)

@@ -82,7 +82,7 @@ class QwenCode(OpenaiTemplate):
         Perform interactive OAuth login and save credentials.
         
         Args:
-            credentials_path: Path to save credentials (default: g4f cache)
+            credentials_path: Path to save credentials (default: g4fscript cache)
             
         Returns:
             SharedTokenManager with active credentials
@@ -184,7 +184,7 @@ Examples:
                 print(f"  (Could not read credential details: {e})")
         else:
             print("✗ No credentials found")
-            print(f"\nRun 'g4f auth qwencode' to authenticate.")
+            print(f"\nRun 'g4fscript auth qwencode' to authenticate.")
         
         print()
     

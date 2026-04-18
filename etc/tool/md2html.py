@@ -7,7 +7,7 @@ producing high-quality HTML with GitHub Flavored Markdown support.
 It supports single files, directories, and batch processing with
 comprehensive error handling and retry logic.
 
-Created for use with gpt4free (g4f) documentation system.
+Created for use with g4fscript documentation system.
 
 Usage:
   python -m etc.tool.і [file.md] [options]
@@ -39,7 +39,7 @@ Requirements:
   - GITHUB_TOKEN environment variable (optional, but recommended)
   - template.html file in script directory
 
-Author: Created for gpt4free (g4f) project
+Author: Created for g4fscript project
 License: MIT
 """
 
@@ -250,7 +250,7 @@ Template Variables:
   {{ title }}     Replaced with extracted document title
   {{ article }}   Replaced with converted HTML content
 
-Created for gpt4free (g4f) documentation system.
+Created for g4fscript documentation system.
 '''
     )
     

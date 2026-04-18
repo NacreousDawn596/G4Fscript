@@ -25,7 +25,7 @@ class GithubCopilot(OpenaiTemplate):
     allowing users to authenticate via browser without sharing credentials.
     
     Usage:
-        1. Run `g4f auth github-copilot` to authenticate
+        1. Run `g4fscript auth github-copilot` to authenticate
         2. Use the provider normally after authentication
         
     Example:
@@ -134,7 +134,7 @@ class GithubCopilot(OpenaiTemplate):
                 if not api_key:
                     raise MissingAuthError(
                         "GitHub Copilot OAuth not configured. "
-                        "Please run 'g4f auth github-copilot' to authenticate."
+                        "Please run 'g4fscript auth github-copilot' to authenticate."
                     )
                 if not base_url:
                     base_url = creds.get("endpoint", cls.base_url)
@@ -142,7 +142,7 @@ class GithubCopilot(OpenaiTemplate):
                 if "login" in str(e).lower() or "credentials" in str(e).lower():
                     raise MissingAuthError(
                         "GitHub Copilot OAuth not configured. "
-                        "Please run 'g4f auth github-copilot' to authenticate."
+                        "Please run 'g4fscript auth github-copilot' to authenticate."
                     ) from e
                 raise
         
@@ -171,7 +171,7 @@ class GithubCopilot(OpenaiTemplate):
                 if "login" in str(e).lower() or "credentials" in str(e).lower():
                     raise MissingAuthError(
                         "GitHub Copilot OAuth not configured. "
-                        "Please run 'g4f auth github-copilot' to authenticate."
+                        "Please run 'g4fscript auth github-copilot' to authenticate."
                     ) from e
                 raise
         response = super().get_models(api_key, base_url, timeout)
@@ -202,7 +202,7 @@ class GithubCopilot(OpenaiTemplate):
         Perform interactive OAuth login and save credentials.
         
         Args:
-            credentials_path: Path to save credentials (default: g4f cache)
+            credentials_path: Path to save credentials (default: g4fscript cache)
             
         Returns:
             SharedTokenManager with active credentials
@@ -299,7 +299,7 @@ class GithubCopilot(OpenaiTemplate):
         if not github_creds or not github_creds.get("access_token"):
             raise MissingAuthError(
                 "GitHub Copilot OAuth not configured. "
-                "Please run 'g4f auth github-copilot' to authenticate."
+                "Please run 'g4fscript auth github-copilot' to authenticate."
             )
         
         github_token = github_creds["access_token"]
@@ -385,7 +385,7 @@ Examples:
                 print(f"  (Could not read credential details: {e})")
         else:
             print("✗ No credentials found")
-            print(f"\nRun 'g4f auth github-copilot' to authenticate.")
+            print(f"\nRun 'g4fscript auth github-copilot' to authenticate.")
         
         print()
     

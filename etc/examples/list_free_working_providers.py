@@ -8,7 +8,7 @@ from typing import Any, Iterable
 
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-if (REPO_ROOT / "g4f").is_dir():
+if (REPO_ROOT / "g4fscript").is_dir():
     sys.path.insert(0, str(REPO_ROOT))
 
 MODEL_ATTRS = (

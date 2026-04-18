@@ -22,7 +22,7 @@ except ImportError:
 
 def _require_requests() -> None:
     if requests is None:
-        raise VersionNotFoundError('Install "requests" to check remote g4f versions')
+        raise VersionNotFoundError('Install "requests" to check remote g4fscript versions')
 
 
 @lru_cache(maxsize=1)
@@ -86,13 +86,13 @@ def get_git_version() -> str | None:
 
 class VersionUtils:
     """
-    Utility class for managing and comparing package versions of 'g4f'.
+    Utility class for managing and comparing package versions of 'g4fscript'.
     """
 
     @cached_property
     def current_version(self) -> str:
         """
-        Returns the current installed version of g4f from:
+        Returns the current installed version of g4fscript from:
         - debug override
         - package metadata
         - environment variable (Docker)
@@ -106,7 +106,7 @@ class VersionUtils:
         except PackageNotFoundError:
             pass
 
-        version_env = environ.get("G4F_VERSION")
+        version_env = environ.get("G4FSCRIPT_VERSION") or environ.get("G4F_VERSION")
         if version_env:
             return version_env
 
@@ -144,7 +144,7 @@ class VersionUtils:
             up_to_date = current == latest
             if not silent:
                 if up_to_date:
-                    print(f"g4f is up-to-date (version {current}).")
+                    print(f"g4fscript is up-to-date (version {current}).")
                 else:
                     print(
                         f"New {PACKAGE_NAME} version available: {latest} "
@@ -153,7 +153,7 @@ class VersionUtils:
             return up_to_date
         except Exception as e:
             if not silent:
-                print(f"Failed to check g4f version: {e}")
+                print(f"Failed to check g4fscript version: {e}")
             return True  # Assume up-to-date if check fails
 
 

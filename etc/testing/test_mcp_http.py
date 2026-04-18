@@ -47,7 +47,7 @@ async def test_http_server():
     print("\n" + "=" * 70)
     print("HTTP MCP Server Tests Passed!")
     print("\nTo start HTTP server:")
-    print("  g4f mcp --http --port 8765")
+    print("  g4fscript mcp --http --port 8765")
     print("\nHTTP endpoints:")
     print("  POST http://localhost:8765/mcp - MCP JSON-RPC endpoint")
     print("  GET  http://localhost:8765/health - Health check")

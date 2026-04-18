@@ -483,7 +483,7 @@ class PythonExecuteTool(MCPTool):
 
     Executes the supplied code snippet inside a restricted sandbox where only
     a curated list of modules may be imported and file-system access is limited
-    to the ``~/.g4f/workspace`` directory.  The value assigned to the ``result``
+    to the ``~/.g4fscript/workspace`` directory.  The value assigned to the ``result``
     variable (if any) is returned along with captured stdout/stderr.
     """
 
@@ -491,8 +491,8 @@ class PythonExecuteTool(MCPTool):
     def description(self) -> str:
         return (
             "Execute a Python code snippet safely. Only whitelisted modules may "
-            "be imported (math, json, re, datetime, asyncio, aiohttp, g4f, …). "
-            "File access is restricted to the ~/.g4f/workspace directory. "
+            "be imported (math, json, re, datetime, asyncio, aiohttp, g4fscript, ...). "
+            "File access is restricted to the ~/.g4fscript/workspace directory. "
             "Assign the value you want back to a variable named 'result'. "
             "Returns stdout, stderr, and the value of 'result'."
         )
@@ -578,12 +578,12 @@ class PythonExecuteTool(MCPTool):
 
 
 class FileReadTool(MCPTool):
-    """Read a file from the ``~/.g4f/workspace`` directory."""
+    """Read a file from the ``~/.g4fscript/workspace`` directory."""
 
     @property
     def description(self) -> str:
         return (
-            "Read the text content of a file inside the ~/.g4f/workspace directory. "
+            "Read the text content of a file inside the ~/.g4fscript/workspace directory. "
             "Provide a relative path from the workspace root."
         )
 
@@ -627,12 +627,12 @@ class FileReadTool(MCPTool):
 
 
 class FileWriteTool(MCPTool):
-    """Write (or create) a file inside the ``~/.g4f/workspace`` directory."""
+    """Write (or create) a file inside the ``~/.g4fscript/workspace`` directory."""
 
     @property
     def description(self) -> str:
         return (
-            "Write text content to a file inside the ~/.g4f/workspace directory. "
+            "Write text content to a file inside the ~/.g4fscript/workspace directory. "
             "Creates parent directories as needed. "
             "Provide a relative path from the workspace root and the content to write."
         )
@@ -696,12 +696,12 @@ class FileWriteTool(MCPTool):
 
 
 class FileListTool(MCPTool):
-    """List files and directories inside the ``~/.g4f/workspace`` directory."""
+    """List files and directories inside the ``~/.g4fscript/workspace`` directory."""
 
     @property
     def description(self) -> str:
         return (
-            "List files and directories inside the ~/.g4f/workspace directory. "
+            "List files and directories inside the ~/.g4fscript/workspace directory. "
             "Optionally provide a subdirectory path relative to the workspace root. "
             "Returns names, types, and sizes."
         )
@@ -777,12 +777,12 @@ class FileListTool(MCPTool):
 
 
 class FileDeleteTool(MCPTool):
-    """Delete a file from the ``~/.g4f/workspace`` directory."""
+    """Delete a file from the ``~/.g4fscript/workspace`` directory."""
 
     @property
     def description(self) -> str:
         return (
-            "Delete a file from the ~/.g4f/workspace directory. "
+            "Delete a file from the ~/.g4fscript/workspace directory. "
             "Provide a relative path from the workspace root. "
             "Only files can be deleted; directories are not removed."
         )

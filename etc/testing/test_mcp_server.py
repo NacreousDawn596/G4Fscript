@@ -96,7 +96,7 @@ async def test_mcp_server():
     print("\nTo use the server, run:")
     print("  python -m g4fscript.mcp")
     print("  or")
-    print("  g4f mcp")
+    print("  g4fscript mcp")
 
 
 if __name__ == "__main__":

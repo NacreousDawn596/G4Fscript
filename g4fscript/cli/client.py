@@ -197,7 +197,7 @@ def save_content(content, media: Optional[MediaResponse], filepath: str, allowed
 
 def get_parser(exit_on_error=True):
     parser = argparse.ArgumentParser(
-        description="G4F CLI client with conversation history",
+        description="g4fscript CLI client with conversation history",
         formatter_class=argparse.ArgumentDefaultsHelpFormatter,
         exit_on_error=exit_on_error
     )

@@ -196,7 +196,7 @@ async def get_nodriver(
     if not has_nodriver:
         raise MissingRequirementsError(
             'Install "zendriver" and "platformdirs" package | pip install -U zendriver platformdirs')
-    user_data_dir = user_config_dir(f"g4f-{user_data_dir}") if user_data_dir and has_platformdirs else None
+    user_data_dir = user_config_dir(f"g4fscript-{user_data_dir}") if user_data_dir and has_platformdirs else None
     if browser_executable_path is None:
         browser_executable_path = BrowserConfig.executable_path
     if browser_executable_path is None:

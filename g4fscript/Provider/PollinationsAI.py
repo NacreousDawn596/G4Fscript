@@ -108,7 +108,7 @@ class PollinationsAI(AsyncGeneratorProvider, ProviderModelMixin):
         if not api_key or AppConfig.disable_custom_api_key:
             api_key = AuthManager.load_api_key(cls)
         if (not api_key or api_key.startswith("g4f_") or api_key.startswith("gfs_")) and cls.balance or cls.balance is None and cls.get_balance(api_key, timeout) and cls.balance > 0:
-            debug.log(f"Authenticated with Pollinations AI using G4F API.")
+            debug.log(f"Authenticated with Pollinations AI using g4fscript API.")
             models_url = cls.worker_models_endpoint
             image_url = cls.image_models_endpoint
         elif api_key:

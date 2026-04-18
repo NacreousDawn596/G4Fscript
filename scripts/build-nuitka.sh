@@ -1,13 +1,13 @@
 #!/bin/bash
-# Nuitka build script for g4f
-# This script builds g4f executables using Nuitka for different platforms and architectures
+# Nuitka build script for g4fscript
+# This script builds g4fscript executables using Nuitka for different platforms and architectures
 
 set -e
 
 # Default values
 PLATFORM=${PLATFORM:-$(uname -s | tr '[:upper:]' '[:lower:]')}
 ARCHITECTURE=${ARCHITECTURE:-$(uname -m)}
-VERSION=${G4F_VERSION:-0.0.0-dev}
+VERSION=${G4FSCRIPT_VERSION:-${G4F_VERSION:-0.0.0-dev}}
 OUTPUT_DIR=${OUTPUT_DIR:-dist}
 
 # Normalize architecture names
@@ -29,7 +29,7 @@ esac
 # Create output directory
 mkdir -p "${OUTPUT_DIR}"
 
-echo "Building g4f with Nuitka..."
+echo "Building g4fscript with Nuitka..."
 echo "Platform: ${PLATFORM}"
 echo "Architecture: ${ARCH} (${ARCHITECTURE})"
 echo "Version: ${VERSION}"
@@ -38,19 +38,19 @@ echo "Output: ${OUTPUT_DIR}"
 # Set output filename based on platform
 case "${PLATFORM}" in
     "windows"|"win32")
-        OUTPUT_NAME="g4f-windows-${VERSION}-${ARCH}.exe"
+        OUTPUT_NAME="g4fscript-windows-${VERSION}-${ARCH}.exe"
         NUITKA_ARGS="--windows-console-mode=attach --onefile"
         ;;
     "darwin"|"macos")
-        OUTPUT_NAME="g4f-macos-${VERSION}-${ARCH}"
+        OUTPUT_NAME="g4fscript-macos-${VERSION}-${ARCH}"
         NUITKA_ARGS="--macos-create-app-bundle --onefile"
         ;;
     "linux")
-        OUTPUT_NAME="g4f-linux-${VERSION}-${ARCH}"
+        OUTPUT_NAME="g4fscript-linux-${VERSION}-${ARCH}"
         NUITKA_ARGS="--onefile"
         ;;
     *)
-        OUTPUT_NAME="g4f-${PLATFORM}-${VERSION}-${ARCH}"
+        OUTPUT_NAME="g4fscript-${PLATFORM}-${VERSION}-${ARCH}"
         NUITKA_ARGS="--onefile"
         ;;
 esac
@@ -74,7 +74,7 @@ fi
 
 # Build command
 echo "Running Nuitka build..."
-python -m nuitka ${NUITKA_COMMON_ARGS} ${NUITKA_ARGS} g4f_cli.py
+python -m nuitka ${NUITKA_COMMON_ARGS} ${NUITKA_ARGS} g4fscript_cli.py
 
 echo "Build completed: ${OUTPUT_DIR}/${OUTPUT_NAME}"
 

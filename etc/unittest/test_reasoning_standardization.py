@@ -108,7 +108,7 @@ class TestReasoningFieldStandardization(unittest.TestCase):
         # Proposed: Use OpenAI's 'reasoning' field name for consistency
         # But support both input formats (already done in OpenaiTemplate)
         
-        # Current g4f streaming should use 'reasoning' field in delta
+        # Current g4fscript streaming should use 'reasoning' field in delta
         proposed_format = {
             "id": "chatcmpl-test",
             "object": "chat.completion.chunk", 

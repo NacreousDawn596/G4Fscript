@@ -28,13 +28,13 @@ def run_webview(
     webview.settings['OPEN_EXTERNAL_LINKS_IN_BROWSER'] = True
     webview.settings['ALLOW_DOWNLOADS'] = True
     webview.create_window(
-        f"g4f - {g4fscript.version.utils.current_version}",
+        f"g4fscript - {g4fscript.version.utils.current_version}",
         os.path.join(dirname, "client/index.html"),
         text_select=True,
         js_api=JsApi(),
     )
     if has_platformdirs and storage_path is None:
-        storage_path = user_config_dir("g4f-webview")
+        storage_path = user_config_dir("g4fscript-webview")
     webview.start(
         private_mode=False,
         storage_path=storage_path,

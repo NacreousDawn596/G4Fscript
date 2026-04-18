@@ -11,7 +11,7 @@ Usage:
 from g4fscript.client import Client
 from g4fscript.Provider import AIBadgr
 
-# Using AI Badgr with the g4f client
+# Using AI Badgr with the g4fscript client
 client = Client(
     provider=AIBadgr,
     api_key="your-api-key-here"  # Or set AIBADGR_API_KEY environment variable

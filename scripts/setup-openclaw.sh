@@ -18,12 +18,12 @@ if ! command -v python >/dev/null 2>&1; then
   exit 1
 fi
 
-if ! python -m g4f --help >/dev/null 2>&1; then
-  echo "g4f not installed. Installing with pip..."
-  python -m pip install -U g4f[all]
+if ! python -m g4fscript --help >/dev/null 2>&1; then
+  echo "g4fscript not installed. Installing with pip..."
+  python -m pip install -U g4fscript[all]
 fi
 
-CONFIG_DIR="${HOME}/.g4f/cookies"
+CONFIG_DIR="${HOME}/.g4fscript/cookies"
 CONFIG_FILE="${CONFIG_DIR}/config.yaml"
 ENV_FILE="${CONFIG_DIR}/.env"
 
@@ -141,15 +141,15 @@ printf "✅ .env written to %s\n" "${ENV_FILE}"
 cat <<'INFO'
 
 Next steps:
-  g4f client "Hello OpenClaw" --model openclaw
+  g4fscript client "Hello OpenClaw" --model openclaw
   or use python:
-    from g4f.client import Client
+    from g4fscript.client import Client
     client = Client()
     resp = client.chat.completions.create(model='openclaw', messages=[{'role':'user','content':'Hello'}])
     print(resp.choices[0].message.content)
 
 Start the server:
-  g4f api --debug --port 8080
+  g4fscript api --debug --port 8080
 
 And auth into Antigravity and GeminiCLI (or any other provider you wish to use).
 

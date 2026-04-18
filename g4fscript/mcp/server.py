@@ -423,7 +423,7 @@ class MCPServer:
         async def handle_pa_file(request: web.Request) -> web.Response:
             """Securely serve a workspace file for browser rendering.
 
-            Only files within ``~/.g4f/workspace`` are served.  Path traversal
+            Only files within ``~/.g4fscript/workspace`` are served.  Path traversal
             is blocked.  Only the MIME types in ``_WORKSPACE_SAFE_TYPES`` are
             allowed — ``.py``, ``.env``, and other sensitive types return 403.
             HTML files are served with a ``Content-Security-Policy: sandbox``

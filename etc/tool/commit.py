@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
-AI Commit Message Generator using gpt4free (g4f)
+AI Commit Message Generator using g4fscript
 
 This tool uses AI to generate meaningful git commit messages based on 
 staged changes. It analyzes the git diff and suggests appropriate commit 
 messages following conventional commit format. The tool can work with
 any git repository and supports multiple AI models for message generation.
 
-Created for use with gpt4free (g4f) development workflow.
+Created for use with g4fscript development workflow.
 
 Usage:
   python -m etc.tool.commit [options]
@@ -37,7 +37,7 @@ Examples:
   python -m etc.tool.commit --repo ../frontend --model claude-3-sonnet --edit
 
 Features:
-  - AI-powered commit message generation using gpt4free
+  - AI-powered commit message generation with g4fscript
   - Support for multiple AI models (GPT-4, Claude, Gemini, etc.)
   - Conventional commit format compliance
   - Multi-repository support with automatic validation
@@ -57,7 +57,7 @@ Options:
   --help             Show this help message and exit
 
 Requirements:
-  - gpt4free (g4f) library
+  - g4fscript library
   - Git installed and accessible via command line
   - Active git repository with staged changes
   - Internet connection for AI model access
@@ -86,7 +86,7 @@ Supported Commit Types:
   - perf: Performance improvements
   - chore: Maintenance tasks
 
-Author: Created for gpt4free (g4f) project
+Author: Created for g4fscript project
 License: MIT
 """
 import subprocess
@@ -115,7 +115,7 @@ RETRY_DELAY = 2  # Seconds
 def parse_arguments():
     """Parse command line arguments"""
     parser = argparse.ArgumentParser(
-        description="AI Commit Message Generator using gpt4free (g4f)",
+        description="AI Commit Message Generator using g4fscript",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=__doc__
     )
@@ -296,7 +296,7 @@ def generate_commit_message(diff_text: str, model: str = DEFAULT_MODEL, max_retr
     if not diff_text or diff_text.strip() == "":
         return "No changes staged for commit"
     
-    read_cookie_files()  # Load cookies for g4f client
+    read_cookie_files()  # Load cookies for g4fscript client
     
     # Filter sensitive data
     filtered_diff = filter_sensitive_data(diff_text)

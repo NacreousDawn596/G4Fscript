@@ -1,10 +1,10 @@
-# g4f config.yaml – Custom model routing configuration
+# g4fscript config.yaml – Custom model routing configuration
 #
 # Place this file in the same directory as your .har and .json cookie files
-# (the "cookies dir", typically ~/.config/g4f/cookies/ or ./har_and_cookies/).
+# (the "cookies dir", typically ~/.config/g4fscript/cookies/ or ./har_and_cookies/).
 #
 # Each entry under `models` defines a named route.  When a client requests the
-# model by name g4f will try the listed providers in order, honouring any
+# model by name g4fscript will try the listed providers in order, honouring any
 # `condition` expression, until one succeeds.
 #
 # Condition syntax

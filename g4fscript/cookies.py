@@ -18,18 +18,18 @@ try:
         _LinuxPasswordManager, BrowserCookieError
     )
 
-    def g4f(domain_name: str) -> list:
+    def g4fscript(domain_name: str) -> list:
         """
-        Load cookies from the 'g4f' browser (if exists).
+        Load cookies from the 'g4fscript' browser profile (if it exists).
         """
         if not has_platformdirs:
             return []
-        user_data_dir = user_config_dir("g4f")
+        user_data_dir = user_config_dir("g4fscript")
         cookie_file = os.path.join(user_data_dir, "Default", "Cookies")
         return [] if not os.path.exists(cookie_file) else chrome(cookie_file, domain_name)
 
     BROWSERS = [
-        g4f, firefox,
+        g4fscript, firefox,
         chrome, chromium, opera, opera_gx,
         brave, edge, vivaldi,
     ]
