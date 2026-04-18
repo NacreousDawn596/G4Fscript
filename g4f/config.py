@@ -9,35 +9,35 @@ def get_config_dir() -> Path:
     """Get platform-appropriate config directory."""
     def get_fallback_config_dir() -> Path:
         if sys.platform == "win32":
-            return Path(os.environ.get("APPDATA", Path.home() / "AppData" / "Roaming")) / "g4f"
+            return Path(os.environ.get("APPDATA", Path.home() / "AppData" / "Roaming")) / "g4fscript"
         elif sys.platform == "darwin":
-            return Path.home() / "Library" / "Application Support" / "g4f"
-        return Path.home() / ".config" / "g4f"
-    config_dir = Path.home() / ".g4f"
+            return Path.home() / "Library" / "Application Support" / "g4fscript"
+        return Path.home() / ".config" / "g4fscript"
+    config_dir = Path.home() / ".g4fscript"
     if not config_dir.exists():
         config_dir = get_fallback_config_dir()
         if not config_dir.exists():
-            config_dir = Path.home() / ".g4f"
+            config_dir = Path.home() / ".g4fscript"
     return config_dir
 
 DEFAULT_PORT = 1337
 DEFAULT_TIMEOUT = 600
 DEFAULT_STREAM_TIMEOUT = 30
 
-PACKAGE_NAME = "g4f"
+PACKAGE_NAME = "g4fscript"
 CONFIG_DIR = get_config_dir()
 COOKIES_DIR = CONFIG_DIR / "cookies"
 CUSTOM_COOKIES_DIR = "./har_and_cookies"
-ORGANIZATION = "gpt4free"
-GITHUB_REPOSITORY = f"xtekky/{ORGANIZATION}"
-STATIC_DOMAIN = f"{PACKAGE_NAME}.dev"
+GITHUB_REPOSITORY = "NacreousDawn596/g4fscript"
+STATIC_DOMAIN = "g4f.dev"
 STATIC_URL = f"https://{STATIC_DOMAIN}/"
 REFFERER_URL = f"https://{STATIC_DOMAIN}/"
 DIST_DIR = f"./{STATIC_DOMAIN}/dist"
 DEFAULT_MODEL = "openai/gpt-oss-120b"
 JSDELIVR_URL = "https://cdn.jsdelivr.net/"
-DOWNLOAD_URL = f"{JSDELIVR_URL}gh/{ORGANIZATION}/{STATIC_DOMAIN}/"
-GITHUB_URL = f"https://raw.githubusercontent.com/{ORGANIZATION}/{STATIC_DOMAIN}/refs/heads/main/"
+STATIC_REPOSITORY = "gpt4free/g4f.dev"
+DOWNLOAD_URL = f"{JSDELIVR_URL}gh/{STATIC_REPOSITORY}/"
+GITHUB_URL = f"https://raw.githubusercontent.com/{STATIC_REPOSITORY}/refs/heads/main/"
 
 class AppConfig:
     ignored_providers: Optional[list[str]] = None

@@ -147,8 +147,8 @@ class VersionUtils:
                     print(f"g4f is up-to-date (version {current}).")
                 else:
                     print(
-                        f"New g4f version available: {latest} "
-                        f"(current: {current}) | pip install -U g4f"
+                        f"New {PACKAGE_NAME} version available: {latest} "
+                        f"(current: {current}) | pip install -U {PACKAGE_NAME}"
                     )
             return up_to_date
         except Exception as e:

@@ -114,15 +114,16 @@ EXTRA_REQUIRE = {
 }
 
 DESCRIPTION = (
-    'The official gpt4free repository | various collection of powerful language models'
+    'g4fscript: a PyScript-compatible fork of gpt4free'
 )
 
 # Setting up
 setup(
-    name='g4f',
-    version=os.environ.get("G4F_VERSION", "0.0.0"),
+    name='g4fscript',
+    version=os.environ.get("G4FSCRIPT_VERSION", os.environ.get("G4F_VERSION", "0.0.0")),
     author='Tekky',
     author_email='<support@g4f.ai>',
+    maintainer='NacreousDawn596',
     description=DESCRIPTION,
     long_description_content_type='text/markdown',
     long_description=long_description,
@@ -136,15 +137,19 @@ setup(
     entry_points={
         'console_scripts': [
             'g4f=g4f.cli:main',
+            'g4fscript=g4f.cli:main',
             'g4f-mcp=g4f.mcp.server:main',
+            'g4fscript-mcp=g4f.mcp.server:main',
         ],
     },
-    url='https://github.com/xtekky/gpt4free',  # Link to your GitHub repository
+    url='https://github.com/NacreousDawn596/g4fscript',
     project_urls={
-        'Source Code': 'https://github.com/xtekky/gpt4free',  # GitHub link
-        'Bug Tracker': 'https://github.com/xtekky/gpt4free/issues',  # Link to issue tracker
+        'Source Code': 'https://github.com/NacreousDawn596/g4fscript',
+        'Bug Tracker': 'https://github.com/NacreousDawn596/g4fscript/issues',
+        'Upstream': 'https://github.com/xtekky/gpt4free',
     },
     keywords=[
+        "g4fscript",
         "gpt4free",
         "gpt4free.js",
         "g4f",
