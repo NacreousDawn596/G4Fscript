@@ -1,7 +1,7 @@
 # Reasoning Field Standardization
 
 ## Issue
-DeepSeek uses `"reasoning_content"` field while OpenAI uses `"reasoning"` field in their chat completion streaming responses. This inconsistency caused confusion about what field name to use in the g4f Interference API.
+DeepSeek uses `"reasoning_content"` field while OpenAI uses `"reasoning"` field in their chat completion streaming responses. This inconsistency caused confusion about what field name to use in the g4fscript Interference API.
 
 ## Decision
 **Standardized on OpenAI's `"reasoning"` field format for API output while maintaining input compatibility.**
@@ -57,7 +57,7 @@ reasoning_content = choice.get("delta", {}).get("reasoning_content", choice.get(
 ```
 
 ## Files Changed
-- `g4f/client/stubs.py`: Updated to use `reasoning` field instead of `reasoning_content`
+- `g4fscript/client/stubs.py`: Updated to use `reasoning` field instead of `reasoning_content`
 
 ## Testing
 - Added comprehensive tests for format standardization

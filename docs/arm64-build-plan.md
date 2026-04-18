@@ -1,6 +1,6 @@
 # Future ARM64 Build Enhancement Plan
 
-This document outlines the plan for adding comprehensive ARM64 support to the g4f build system.
+This document outlines the plan for adding comprehensive ARM64 support to the g4fscript build system.
 
 ## Current Status
 
@@ -55,7 +55,7 @@ For environments without native ARM64 runners:
 
 - Verify ARM64 binaries work on actual ARM64 hardware
 - Test performance compared to x64 binaries on ARM64 systems
-- Ensure compatibility with all g4f features
+- Ensure compatibility with all g4fscript features
 
 ## Notes
 

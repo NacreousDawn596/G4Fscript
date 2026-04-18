@@ -1,6 +1,6 @@
 # Build Workflow Documentation
 
-This document explains the comprehensive build workflow for g4f that creates packages for multiple platforms and package managers.
+This document explains the comprehensive build workflow for g4fscript that creates packages for multiple platforms and package managers.
 
 ## Workflow Overview
 
@@ -50,9 +50,9 @@ After a successful build, packages are available:
   - Standalone executables for Windows, Linux, and macOS
   - Debian packages for AMD64, ARM64, and ARMv7 architectures
   - WinGet manifest files
-- **PyPI**: `pip install g4f`
-- **Docker Hub**: `docker pull hlohaus789/g4f:latest`
-- **WinGet**: `winget install g4f` (after manifest approval)
+- **PyPI**: `pip install g4fscript`
+- **Docker Hub**: `docker pull nacreousdawn596/g4fscript:latest`
+- **WinGet**: `winget install g4fscript` (after manifest approval)
 
 ### Build Requirements
 
@@ -67,7 +67,7 @@ The workflow handles all dependencies automatically, but for local development:
 
 Key files for customization:
 
-- `g4f_cli.py` - Entry point for executable builds
+- `g4fscript_cli.py` - Entry point for executable builds
 - `scripts/build-nuitka.sh` - Nuitka build script for all platforms
 - `scripts/build-deb.sh` - Debian package build script
 - `winget/manifests/` - WinGet package manifest templates
@@ -77,7 +77,7 @@ Key files for customization:
 
 The workflow supports multiple version sources:
 1. Git tags (preferred for releases)
-2. Environment variable `G4F_VERSION`
+2. Environment variable `G4FSCRIPT_VERSION`
 3. Manual input in workflow dispatch
 
 Version must follow [PEP 440](https://peps.python.org/pep-0440/) format for PyPI compatibility.

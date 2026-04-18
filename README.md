@@ -6,11 +6,11 @@
 
 `g4fscript` is a PyScript-friendly fork of `gpt4free`.
 
-The installable distribution is named `g4fscript`. The Python import package remains `g4f` so existing upstream examples, provider modules, and client code keep working.
+The installable distribution and Python import package are both named `g4fscript`.
 
 This fork focuses on:
 
-- keeping the upstream `g4f` Python API compatible;
+- keeping the upstream client/provider API shape familiar while using the `g4fscript` namespace;
 - adding a browser-safe PyScript/Pyodide path;
 - exposing a `BrowserFetch` provider for CORS-enabled OpenAI-compatible APIs;
 - keeping the desktop GUI, CLI, API server, MCP server, providers, and examples usable from normal Python installs;
@@ -63,11 +63,11 @@ pip install -U "g4fscript[gui]"
 pip install -U "g4fscript[search]"
 ```
 
-The import name is still `g4f`:
+The import name is `g4fscript`:
 
 ```python
-import g4f
-from g4f.client import Client, AsyncClient
+import g4fscript
+from g4fscript.client import Client, AsyncClient
 ```
 
 ## Quick Start
@@ -75,7 +75,7 @@ from g4f.client import Client, AsyncClient
 Create a chat completion:
 
 ```python
-from g4f.client import Client
+from g4fscript.client import Client
 
 client = Client()
 
@@ -93,7 +93,7 @@ Use the async client:
 
 ```python
 import asyncio
-from g4f.client import AsyncClient
+from g4fscript.client import AsyncClient
 
 
 async def main():
@@ -113,7 +113,7 @@ asyncio.run(main())
 Generate an image:
 
 ```python
-from g4f.client import Client
+from g4fscript.client import Client
 
 client = Client()
 
@@ -151,8 +151,8 @@ During local development, build a wheel and serve it from the same origin as you
 Browser code should use `BrowserFetch`:
 
 ```python
-from g4f.client import AsyncClient
-from g4f.Provider import BrowserFetch
+from g4fscript.client import AsyncClient
+from g4fscript.Provider import BrowserFetch
 
 client = AsyncClient(
     provider=BrowserFetch,
@@ -208,11 +208,11 @@ python etc/examples/list_free_working_providers.py --refresh --model-limit 0
 
 ## Providers And Models
 
-Providers are available from `g4f.Provider` and are selected automatically unless you pass one explicitly.
+Providers are available from `g4fscript.Provider` and are selected automatically unless you pass one explicitly.
 
 ```python
-from g4f.client import Client
-from g4f.Provider import RetryProvider, Phind
+from g4fscript.client import Client
+from g4fscript.Provider import RetryProvider, Phind
 
 client = Client(
     provider=RetryProvider([Phind], shuffle=False)
@@ -244,13 +244,12 @@ http://localhost:8080/chat/
 Run the OpenAI-compatible API server:
 
 ```bash
-python -m g4f --port 8080 --debug
+python -m g4fscript --port 8080 --debug
 ```
 
 Use the CLI entry points:
 
 ```bash
-g4f --help
 g4fscript --help
 ```
 
@@ -258,7 +257,7 @@ Run the MCP server:
 
 ```bash
 g4fscript-mcp
-python -m g4f.mcp
+python -m g4fscript.mcp
 ```
 
 Run MCP over HTTP:
@@ -271,7 +270,7 @@ The MCP server includes tools for web search, web scraping, and image generation
 
 ## Docker
 
-The fork still works with the upstream Docker image while a fork-specific image is not published.
+Use the fork image names when publishing or running g4fscript containers.
 
 Full image:
 
@@ -282,7 +281,7 @@ docker run -p 8080:8080 -p 7900:7900 \
   --shm-size="2g" \
   -v "${PWD}/har_and_cookies:/app/har_and_cookies" \
   -v "${PWD}/generated_media:/app/generated_media" \
-  hlohaus789/g4f:latest
+  nacreousdawn596/g4fscript:latest
 ```
 
 Slim image:
@@ -293,7 +292,7 @@ mkdir -p "${PWD}/har_and_cookies" "${PWD}/generated_media"
 docker run -p 1337:8080 -p 8080:8080 \
   -v "${PWD}/har_and_cookies:/app/har_and_cookies" \
   -v "${PWD}/generated_media:/app/generated_media" \
-  hlohaus789/g4f:latest-slim
+  nacreousdawn596/g4fscript:latest-slim
 ```
 
 The full image exposes the app on port `8080` and an optional browser desktop on port `7900`. Persistent cookies, HAR files, and generated media should be stored in mounted directories.
@@ -301,9 +300,9 @@ The full image exposes the app on port `8080` and an optional browser desktop on
 ## Project Layout
 
 ```text
-g4f/                         Python import package
-g4f/Provider/BrowserFetch.py PyScript browser fetch provider
-g4f/compat/pyscript.py       PyScript/Pyodide runtime helpers
+g4fscript/                         Python import package
+g4fscript/Provider/BrowserFetch.py PyScript browser fetch provider
+g4fscript/compat/pyscript.py       PyScript/Pyodide runtime helpers
 etc/examples/                Runnable examples
 docs/pyscript.md             Browser compatibility guide
 generated_media/             Default generated media output directory
@@ -323,7 +322,7 @@ pip install -e ".[all]"
 Run a quick syntax check:
 
 ```bash
-python -m compileall -q g4f setup.py
+python -m compileall -q g4fscript setup.py
 python -m py_compile etc/examples/list_free_working_providers.py
 ```
 
@@ -337,7 +336,7 @@ Then serve the repository directory and point the PyScript package list at the g
 
 ## Compatibility Notes
 
-`g4fscript` keeps upstream import compatibility, so code should usually continue to use `g4f` imports.
+`g4fscript` keeps the upstream client/provider API shape, but the import namespace is now `g4fscript`.
 
 The fork is designed for Python 3.10+ on desktop/server Python and Pyodide-backed PyScript in the browser. Some optional extras are intentionally skipped on Emscripten/Pyodide because browser environments cannot provide the same OS integrations as desktop Python.
 

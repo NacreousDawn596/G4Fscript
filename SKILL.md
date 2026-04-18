@@ -6,12 +6,12 @@
 This skill covers running gpt4free as a local LLM server with an OpenAI-compatible REST API, custom model routing (config.yaml), and integration with bots like Clawbot or OpenClaw.
 
 ### Best Practices
-- Start the API server with: `python -m g4f --port 8080` (or use `g4f api --debug --port 8080`)
+- Start the API server with: `python -m g4fscript --port 8080` (or use `g4fscript api --debug --port 8080`)
 - Use the `/v1` endpoint for OpenAI-compatible requests (e.g., POST to `http://localhost:8080/v1/chat/completions`)
 - Define custom model routes in `config.yaml` to aggregate/fallback across providers
-- Place `config.yaml` in your cookies directory (e.g., `~/.g4f/cookies/config.yaml`)
+- Place `config.yaml` in your cookies directory (e.g., `~/.g4fscript/cookies/config.yaml`)
 - For Clawbot/OpenClaw, patch their config to point to your gpt4free server (see `patch-openclaw.py`)
-- Test with: `g4f client "Hello" --model openclaw` or Python client
+- Test with: `g4fscript client "Hello" --model openclaw` or Python client
 
 ### Common Pitfalls
 - Not starting the server before connecting bots
@@ -22,7 +22,7 @@ This skill covers running gpt4free as a local LLM server with an OpenAI-compatib
 
 ### Workflow Steps
 1. Install and set up gpt4free (see README)
-2. Start the API server: `python -m g4f --port 8080`
+2. Start the API server: `python -m g4fscript --port 8080`
 3. (Optional) Create or edit `config.yaml` for custom model routing:
 	 ```yaml
 	 models:
@@ -45,4 +45,4 @@ This skill covers running gpt4free as a local LLM server with an OpenAI-compatib
 - [docs/config-yaml-routing.md](../docs/config-yaml-routing.md)
 - [scripts/patch-openclaw.py](../scripts/patch-openclaw.py)
 - [scripts/setup-openclaw.sh](../scripts/setup-openclaw.sh)
-- [g4f/client/__init__.py](../g4f/client/__init__.py)
+- [g4fscript/client/__init__.py](../g4fscript/client/__init__.py)

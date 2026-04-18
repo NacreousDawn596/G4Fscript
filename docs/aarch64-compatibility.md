@@ -1,13 +1,13 @@
 # aarch64 (ARM64) Compatibility
 
-This document describes the compatibility status and known issues for g4f on aarch64 (ARM64) systems.
+This document describes the compatibility status and known issues for g4fscript on aarch64 (ARM64) systems.
 
 ## Issue Resolution
 
-**Fixed in this release:** The "Illegal instruction (core dumped)" error that occurred when importing g4f on aarch64 systems has been resolved.
+**Fixed in this release:** The "Illegal instruction (core dumped)" error that occurred when importing g4fscript on aarch64 systems has been resolved.
 
 ### Problem
-Previously, g4f would crash with "Illegal instruction (core dumped)" on ARM64 systems (such as Apple Silicon Macs, Raspberry Pi, AWS Graviton instances, etc.) due to compiled dependencies with architecture-specific optimizations.
+Previously, g4fscript would crash with "Illegal instruction (core dumped)" on ARM64 systems (such as Apple Silicon Macs, Raspberry Pi, AWS Graviton instances, etc.) due to compiled dependencies with architecture-specific optimizations.
 
 ### Solution
 The library now includes proper error handling for architecture-incompatible dependencies:
@@ -18,8 +18,8 @@ The library now includes proper error handling for architecture-incompatible dep
 ## Compatibility Status
 
 ### ✅ Working Features
-- Basic client functionality (`from g4f.client import Client`)
-- CLI commands (`g4f --help`, `g4f client --help`)
+- Basic client functionality (`from g4fscript.client import Client`)
+- CLI commands (`g4fscript --help`, `g4fscript client --help`)
 - Providers that use standard HTTP libraries
 - Most text generation functionality
 
@@ -45,13 +45,13 @@ You can verify your installation works correctly:
 
 ```python
 # Test basic import
-from g4f.client import Client
+from g4fscript.client import Client
 client = Client()
-print("✓ g4f imported successfully")
+print("✓ g4fscript imported successfully")
 
 # Test CLI
 import subprocess
-result = subprocess.run(['g4f', '--help'], capture_output=True)
+result = subprocess.run(['g4fscript', '--help'], capture_output=True)
 print("✓ CLI works" if result.returncode == 0 else "✗ CLI issues")
 ```
 

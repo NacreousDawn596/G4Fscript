@@ -1,6 +1,6 @@
 # Custom Model Routing with `config.yaml`
 
-g4f supports a `config.yaml` file that lets you define **custom model routes** – named
+g4fscript supports a `config.yaml` file that lets you define **custom model routes** – named
 models that are transparently forwarded to one or more real providers based on
 availability, quota balance, and recent error counts.
 
@@ -12,18 +12,18 @@ This is similar to the [LiteLLM](https://docs.litellm.ai/) routing configuration
 
 1. Place a `config.yaml` file in the same directory as your `.har` / `.json`
    cookie files (the "cookies dir").
-   * Default location: `~/.config/g4f/cookies/config.yaml`
+   * Default location: `~/.config/g4fscript/cookies/config.yaml`
    * Alternative: `./har_and_cookies/config.yaml`
 
 2. Define your routes (see format below).
 
-3. g4f loads the file automatically when it reads the cookie directory
+3. g4fscript loads the file automatically when it reads the cookie directory
    (e.g. on API server start-up, or when `read_cookie_files()` is called).
 
 4. Request the custom model name from any client:
 
 ```python
-from g4f.client import Client
+from g4fscript.client import Client
 
 client = Client()
 response = client.chat.completions.create(
@@ -41,7 +41,7 @@ print(response.choices[0].message.content)
 models:
   - name: "<model-name>"          # the name clients use
     providers:
-      - provider: "<ProviderName>"  # g4f provider class name
+      - provider: "<ProviderName>"  # g4fscript provider class name
         model: "<provider-model>"   # model name passed to that provider
         condition: "<expression>"   # optional – see below
       - provider: "..."             # fallback provider (no condition = always eligible)
@@ -119,7 +119,7 @@ condition: "error_count == 0"
 ```
 
 When the condition is **absent** or evaluates to `True`, the provider is
-eligible.  When it evaluates to `False` the provider is skipped and g4f
+eligible.  When it evaluates to `False` the provider is skipped and g4fscript
 tries the next one in the list.
 
 ---
@@ -148,7 +148,7 @@ been failing repeatedly.
 ## Full example
 
 ```yaml
-# ~/.config/g4f/cookies/config.yaml
+# ~/.config/g4fscript/cookies/config.yaml
 
 models:
   # PollinationsAI: use quota.balance shorthand
@@ -183,10 +183,10 @@ models:
 
 ## Python API
 
-The routing machinery is exposed in `g4f.providers.config_provider`:
+The routing machinery is exposed in `g4fscript.providers.config_provider`:
 
 ```python
-from g4f.providers.config_provider import (
+from g4fscript.providers.config_provider import (
     RouterConfig,        # load / query routes
     QuotaCache,          # inspect / invalidate quota cache
     ErrorCounter,        # inspect / reset error counters
@@ -229,5 +229,5 @@ PyYAML must be installed:
 pip install pyyaml
 ```
 
-It is included in the full `requirements.txt`.  If PyYAML is absent g4f logs
+It is included in the full `requirements.txt`.  If PyYAML is absent g4fscript logs
 a warning and skips config.yaml loading.
