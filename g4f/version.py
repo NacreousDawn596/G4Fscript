@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import requests
 from os import environ
 from functools import cached_property, lru_cache
 from importlib.metadata import version as get_package_version, PackageNotFoundError
@@ -13,6 +12,18 @@ from . import debug
 # Default request timeout (seconds)
 REQUEST_TIMEOUT = 5
 
+try:
+    import requests
+    RequestsError = requests.RequestException
+except ImportError:
+    requests = None
+    RequestsError = Exception
+
+
+def _require_requests() -> None:
+    if requests is None:
+        raise VersionNotFoundError('Install "requests" to check remote g4f versions')
+
 
 @lru_cache(maxsize=1)
 def get_pypi_version(package_name: str) -> str:
@@ -22,6 +33,7 @@ def get_pypi_version(package_name: str) -> str:
     Raises:
         VersionNotFoundError: If there is a network or parsing error.
     """
+    _require_requests()
     try:
         response = requests.get(
             f"https://pypi.org/pypi/{package_name}/json",
@@ -29,7 +41,7 @@ def get_pypi_version(package_name: str) -> str:
         )
         response.raise_for_status()
         return response.json()["info"]["version"]
-    except requests.RequestException as e:
+    except RequestsError as e:
         raise VersionNotFoundError(
             f"Failed to get PyPI version for '{package_name}'"
         ) from e
@@ -43,6 +55,7 @@ def get_github_version(repo: str) -> str:
     Raises:
         VersionNotFoundError: If there is a network or parsing error.
     """
+    _require_requests()
     try:
         response = requests.get(
             f"https://api.github.com/repos/{repo}/releases/latest",
@@ -53,7 +66,7 @@ def get_github_version(repo: str) -> str:
         if "tag_name" not in data:
             raise VersionNotFoundError(f"No tag_name found in latest GitHub release for '{repo}'")
         return data["tag_name"]
-    except requests.RequestException as e:
+    except RequestsError as e:
         raise VersionNotFoundError(
             f"Failed to get GitHub release version for '{repo}'"
         ) from e
