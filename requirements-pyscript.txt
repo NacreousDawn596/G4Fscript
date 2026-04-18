@@ -1,0 +1,6 @@
+requests
+aiohttp
+brotli
+pycryptodome
+nest-asyncio2
+pyodide-http; sys_platform == "emscripten"

@@ -15,56 +15,67 @@ INSTALL_REQUIRE = [
     "brotli",
     "pycryptodome",
     "nest-asyncio2",
+    "pyodide-http; sys_platform == 'emscripten'",
 ]
+
+NOT_EMSCRIPTEN = "sys_platform != 'emscripten'"
+
+
+def desktop_only(requirement: str) -> str:
+    return f"{requirement}; {NOT_EMSCRIPTEN}"
+
 
 EXTRA_REQUIRE = {
     'all': [
-        "curl_cffi>=0.6.2",
+        desktop_only("curl_cffi>=0.6.2"),
         "certifi",
-        "browser_cookie3", # get_cookies
+        desktop_only("browser_cookie3"), # get_cookies
         "ddgs",            # web_search
         "beautifulsoup4",  # web_search and bing.create_images
         "platformdirs",
-        "aiohttp_socks",           # proxy
+        desktop_only("aiohttp_socks"),   # proxy
         "pillow",                  # image
         "cairosvg",                # svg image
-        "werkzeug",
-        "flask[async]",            # gui
-        "fastapi",                 # api
-        "uvicorn",                 # api
-        "zendriver",
-        "python-multipart",
-        "a2wsgi",
+        desktop_only("werkzeug"),
+        desktop_only("flask[async]"),    # gui
+        desktop_only("fastapi"),         # api
+        desktop_only("uvicorn"),         # api
+        desktop_only("zendriver"),
+        desktop_only("python-multipart"),
+        desktop_only("a2wsgi"),
         "setuptools",
         "markitdown[all]",
         "python-dotenv",
         "aiofile",
-        "cloudscraper",
-        "wasmtime",
+        desktop_only("cloudscraper"),
+        desktop_only("wasmtime"),
         "numpy",
         "PyYAML",
     ],
     'slim': [
-        "curl_cffi>=0.6.2",
+        desktop_only("curl_cffi>=0.6.2"),
         "certifi",
-        "browser_cookie3",
+        desktop_only("browser_cookie3"),
         "ddgs",           # web_search
         "beautifulsoup4", # web_search and bing.create_images
-        "aiohttp_socks",           # proxy
+        desktop_only("aiohttp_socks"),   # proxy
         "pillow",                  # image
-        "werkzeug",
-        "flask[async]",            # gui
-        "fastapi",                 # api
-        "uvicorn",                 # api
-        "zendriver",
-        "python-multipart",
-        "a2wsgi",
+        desktop_only("werkzeug"),
+        desktop_only("flask[async]"),    # gui
+        desktop_only("fastapi"),         # api
+        desktop_only("uvicorn"),         # api
+        desktop_only("zendriver"),
+        desktop_only("python-multipart"),
+        desktop_only("a2wsgi"),
         "pypdf2",
         "python-docx",
         "python-dotenv",
         "aiofile",
-        "cloudscraper",
+        desktop_only("cloudscraper"),
         "PyYAML",
+    ],
+    "pyscript": [
+        "pyodide-http; sys_platform == 'emscripten'",
     ],
     "image": [
         "pillow",
@@ -72,10 +83,10 @@ EXTRA_REQUIRE = {
         "beautifulsoup4",
     ],
     "webview": [
-        "pywebview",
+        desktop_only("pywebview"),
         "platformdirs",
-        "plyer",
-        "cryptography",
+        desktop_only("plyer"),
+        desktop_only("cryptography"),
     ],
     "api": [
         "loguru", "fastapi",
@@ -94,7 +105,7 @@ EXTRA_REQUIRE = {
         "ddgs",
     ],
     "local": [
-        "gpt4all"
+        desktop_only("gpt4all")
     ],
     "files": [
         "beautifulsoup4",
@@ -109,7 +120,7 @@ DESCRIPTION = (
 # Setting up
 setup(
     name='g4f',
-    version=os.environ.get("G4F_VERSION"),
+    version=os.environ.get("G4F_VERSION", "0.0.0"),
     author='Tekky',
     author_email='<support@g4f.ai>',
     description=DESCRIPTION,
