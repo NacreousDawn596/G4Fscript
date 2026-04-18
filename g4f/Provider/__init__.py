@@ -33,6 +33,7 @@ from .template import OpenaiTemplate, BackendApi
 from .qwen.QwenCode import QwenCode
 
 from .ApiAirforce          import ApiAirforce
+from .BrowserFetch         import BrowserFetch
 from .Chatai               import Chatai
 from .Cloudflare           import Cloudflare
 from .Copilot              import Copilot
