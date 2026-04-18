@@ -1,6 +1,6 @@
-# GPT4Free (g4f)
+# g4fscript
 
-[![PyPI](https://img.shields.io/pypi/v/g4f)](https://pypi.org/project/g4f) [![Docker Hub](https://img.shields.io/badge/docker-hlohaus789%2Fg4f-blue)](https://hub.docker.com/r/hlohaus789/g4f) [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-red.svg)](https://www.gnu.org/licenses/gpl-3.0.txt) [![PyPI Downloads](https://static.pepy.tech/personalized-badge/g4f?period=total&units=INTERNATIONAL_SYSTEM&left_color=GREY&right_color=GREEN&left_text=downloads)](https://pepy.tech/projects/g4f) ![GitHub Repo stars](https://img.shields.io/github/stars/xtekky/gpt4free)
+[![PyPI](https://img.shields.io/pypi/v/g4fscript)](https://pypi.org/project/g4fscript) [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-red.svg)](https://www.gnu.org/licenses/gpl-3.0.txt) [![PyPI Downloads](https://static.pepy.tech/personalized-badge/g4fscript?period=total&units=INTERNATIONAL_SYSTEM&left_color=GREY&right_color=GREEN&left_text=downloads)](https://pepy.tech/projects/g4fscript) ![GitHub Repo stars](https://img.shields.io/github/stars/NacreousDawn596/g4fscript)
 
 <p align="center">
   <img src="https://g4f.dev/docs/images/477107515-7f60c240-00fa-4c37-bf7f-ae5cc20906a1.png" alt="GPT4Free logo" height="200" />
@@ -26,7 +26,9 @@ Live demo & docs: https://g4f.dev | Documentation: https://g4f.dev/docs
 
 GPT4Free (g4f) is a community-driven project that aggregates multiple accessible providers and interfaces to make working with modern LLMs and media-generation models easier and more flexible. GPT4Free aims to offer multi-provider support, local GUI, OpenAI-compatible REST APIs, and convenient Python and JavaScript clients — all under a community-first license.
 
-This README is a consolidated, improved, and complete guide to installing, running, and contributing to GPT4Free.
+g4fscript is a PyScript-compatible fork of GPT4Free. The installable distribution package is `g4fscript`; the Python import package remains `g4f` for upstream compatibility.
+
+This README is a consolidated guide to installing, running, and contributing to g4fscript.
 
 Table of contents
 - [What’s included](#whats-included)
@@ -80,10 +82,10 @@ Table of contents
 
 ## Quick links
 - Website & docs: https://g4f.dev | https://g4f.dev/docs  
-- PyPI: https://pypi.org/project/g4f  
+- PyPI: https://pypi.org/project/g4fscript  
 - Docker image: https://hub.docker.com/r/hlohaus789/g4f  
-- Releases: https://github.com/xtekky/gpt4free/releases  
-- Issues: https://github.com/xtekky/gpt4free/issues  
+- Releases: https://github.com/NacreousDawn596/g4fscript/releases  
+- Issues: https://github.com/NacreousDawn596/g4fscript/issues  
 - Community: Telegram (https://telegram.me/g4f_channel) · Discord News (https://discord.gg/5E39JUWUFa) · Discord Support (https://discord.gg/qXA4Wf4Fsm)
 
 ---
@@ -93,7 +95,7 @@ Table of contents
 - Google Chrome/Chromium for providers using browser automation.
 - Docker for containerized deployment.
 - Works on x86_64 and arm64 (slim image supports both).
-- PyScript/Pyodide is supported for async, browser-compatible usage through `g4f[pyscript]` and the `BrowserFetch` provider.
+- PyScript/Pyodide is supported for async, browser-compatible usage through `g4fscript[pyscript]` and the `BrowserFetch` provider.
 - Some provider adapters may require platform-specific tooling (Chrome/Chromium, etc.). Check provider docs for details.
 
 ---
@@ -158,7 +160,7 @@ Prerequisites:
 
 Install from PyPI (recommended):
 ```bash
-pip install -U g4f[all]
+pip install -U g4fscript[all]
 ```
 
 Partial installs
@@ -168,7 +170,7 @@ PyScript/Pyodide install:
 ```json
 {
   "interpreter": "0.29.0",
-  "packages": ["g4f[pyscript]"]
+  "packages": ["g4fscript[pyscript]"]
 }
 ```
 
@@ -176,8 +178,8 @@ Use `g4f.Provider.BrowserFetch` for CORS-enabled OpenAI-compatible APIs from a b
 
 Install from source:
 ```bash
-git clone https://github.com/xtekky/gpt4free.git
-cd gpt4free
+git clone https://github.com/NacreousDawn596/g4fscript.git
+cd g4fscript
 pip install -r requirements.txt
 pip install -e .
 ```
@@ -274,7 +276,7 @@ For detailed MCP documentation, see [g4f/mcp/README.md](g4f/mcp/README.md)
 
 Install:
 ```bash
-pip install -U g4f[all]
+pip install -U g4fscript[all]
 ```
 
 Synchronous text example:
@@ -408,7 +410,8 @@ How to contribute:
 3. Run tests and linters.
 4. Open a Pull Request with a clear description and tests/examples if applicable.
 
-Repository: https://github.com/xtekky/gpt4free
+Repository: https://github.com/NacreousDawn596/g4fscript
+Upstream: https://github.com/xtekky/gpt4free
 
 ### How to create a new provider
 - Read the guide: [docs/guides/create_provider.md](https://github.com/gpt4free/g4f.dev/blob/main/docs/guides/create_provider.md)
@@ -432,7 +435,7 @@ Repository: https://github.com/xtekky/gpt4free
 
 ## Credits, contributors & attribution
 - Core creators: [@xtekky](https://github.com/xtekky) (original), maintained by [@hlohaus](https://github.com/hlohaus).
-- Full contributor graph: https://github.com/xtekky/gpt4free/graphs/contributors
+- Full upstream contributor graph: https://github.com/xtekky/gpt4free/graphs/contributors
 - Notable code inputs and attributions:
   - `har_file.py` — input from [xqdoo00o/ChatGPT-to-API](https://github.com/xqdoo00o/ChatGPT-to-API)
   - `PerplexityLabs.py` — input from [nathanrchn/perplexityai](https://github.com/nathanrchn/perplexityai)
@@ -452,7 +455,7 @@ Many more contributors are acknowledged in the repository.
 ---
 
 ## Changelog & releases
-- Releases and full changelog: https://github.com/xtekky/gpt4free/releases
+- Releases and full changelog: https://github.com/NacreousDawn596/g4fscript/releases
 - Subscribe to Discord/Telegram for announcements.
 
 ---
@@ -495,8 +498,9 @@ GNU General Public License for more details.
 
 ## Contact & sponsorship
 - Maintainers: https://github.com/hlohaus  
+- Fork maintainer: https://github.com/NacreousDawn596
 - Sponsorship: https://github.com/sponsors/hlohaus  
-- Issues & feature requests: https://github.com/xtekky/gpt4free/issues  
+- Issues & feature requests: https://github.com/NacreousDawn596/g4fscript/issues  
 - Takedown requests: takedown@g4f.ai
 
 ---
@@ -505,7 +509,7 @@ GNU General Public License for more details.
 
 Install (pip):
 ```bash
-pip install -U g4f[all]
+pip install -U g4fscript[all]
 ```
 
 Run GUI (Python):

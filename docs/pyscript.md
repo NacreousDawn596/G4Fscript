@@ -1,13 +1,13 @@
 # PyScript compatibility
 
-`g4f` can run inside PyScript when PyScript is using the Pyodide interpreter. Pyodide includes browser-compatible builds of the core HTTP and crypto packages that `g4f` needs, and the `g4f[pyscript]` extra adds the browser HTTP patch used by older Pyodide/PyScript combinations.
+`g4fscript` can run inside PyScript when PyScript is using the Pyodide interpreter. Pyodide includes browser-compatible builds of the core HTTP and crypto packages that the `g4f` import package needs, and the `g4fscript[pyscript]` extra adds the browser HTTP patch used by older Pyodide/PyScript combinations.
 
 ## Install in a PyScript page
 
 ```json
 {
   "interpreter": "0.29.0",
-  "packages": ["g4f[pyscript]"]
+  "packages": ["g4fscript[pyscript]"]
 }
 ```
 
@@ -16,9 +16,11 @@ For local development from this repository, build a wheel and serve it from the 
 ```json
 {
   "interpreter": "0.29.0",
-  "packages": ["./dist/g4f-0.0.0-py3-none-any.whl"]
+  "packages": ["./dist/g4fscript-0.0.0-py3-none-any.whl"]
 }
 ```
+
+The package is installed as `g4fscript`, but imports intentionally remain `g4f` for compatibility with upstream examples.
 
 ## Browser-friendly provider
 
