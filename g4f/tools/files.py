@@ -94,13 +94,13 @@ def supports_filename(filename: str):
             return True
         elif has_pdfminer:
             return True
-        raise MissingRequirementsError(f'Install "pypdf2" requirements | pip install -U g4f[files]')
+        raise MissingRequirementsError(f'Install "pypdf2" requirements | pip install -U g4fscript[files]')
     elif filename.endswith(".docx"):
         if has_docx:
             return True
         elif has_docx2txt:
             return True
-        raise MissingRequirementsError(f'Install "docx" requirements | pip install -U g4f[files]')
+        raise MissingRequirementsError(f'Install "docx" requirements | pip install -U g4fscript[files]')
     elif has_odfpy and filename.endswith(".odt"):
         return True
     elif has_ebooklib and filename.endswith(".epub"):
@@ -109,7 +109,7 @@ def supports_filename(filename: str):
         return True
     elif filename.endswith(".html"):
         if not has_beautifulsoup4:
-            raise MissingRequirementsError(f'Install "beautifulsoup4" requirements | pip install -U g4f[files]')
+            raise MissingRequirementsError(f'Install "beautifulsoup4" requirements | pip install -U g4fscript[files]')
         return True
     elif filename.endswith(".zip"):
         return True
@@ -123,7 +123,7 @@ def supports_filename(filename: str):
 
 def spacy_refine_chunks(source_iterator):
     if not has_spacy:
-        raise MissingRequirementsError(f'Install "spacy" requirements | pip install -U g4f[files]')
+        raise MissingRequirementsError(f'Install "spacy" requirements | pip install -U g4fscript[files]')
 
     nlp = spacy.load("en_core_web_sm")
     for page in source_iterator:

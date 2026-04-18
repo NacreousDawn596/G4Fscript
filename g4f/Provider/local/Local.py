@@ -35,7 +35,7 @@ class Local(AbstractProvider, ProviderModelMixin):
         **kwargs
     ) -> CreateResult:
         if not has_requirements:
-            raise MissingRequirementsError('Install "gpt4all" package | pip install -U g4f[local]')
+            raise MissingRequirementsError('Install "gpt4all" package | pip install -U g4fscript[local]')
         return LocalProvider.create_completion(
             cls.get_model(model),
             messages,

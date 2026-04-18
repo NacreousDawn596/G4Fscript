@@ -179,7 +179,7 @@ class DDGS(AsyncGeneratorProvider):
         **kwargs
     ) -> AsyncResult:
         if not has_requirements:
-            raise MissingRequirementsError('Install "ddgs" and "beautifulsoup4" | pip install -U g4f[search]')
+            raise MissingRequirementsError('Install "ddgs" and "beautifulsoup4" | pip install -U g4fscript[search]')
 
         prompt = format_media_prompt(messages, prompt)
         results: List[SearchResultEntry] = []
