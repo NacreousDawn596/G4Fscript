@@ -1,4 +1,4 @@
-"""Main entry point for gpt4free MCP server
+"""Main entry point for the g4fscript MCP server
 
 This module provides the main entry point for running the MCP server.
 """

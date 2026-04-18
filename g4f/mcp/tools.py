@@ -1,14 +1,14 @@
-"""MCP Tools for gpt4free
+"""MCP Tools for g4fscript
 
-This module provides MCP tool implementations that wrap gpt4free capabilities:
+This module provides MCP tool implementations that wrap g4fscript capabilities:
 - WebSearchTool: Web search using ddg search
 - WebScrapeTool: Web page scraping and content extraction
 - ImageGenerationTool: Image generation using various AI providers
 - PythonExecuteTool: Safe Python code execution with whitelisted modules
-- FileReadTool: Read files from the ~/.g4f/workspace directory
-- FileWriteTool: Write files to the ~/.g4f/workspace directory
-- FileListTool: List files in the ~/.g4f/workspace directory
-- FileDeleteTool: Delete files from the ~/.g4f/workspace directory
+- FileReadTool: Read files from the ~/.g4fscript/workspace directory
+- FileWriteTool: Write files to the ~/.g4fscript/workspace directory
+- FileListTool: List files in the ~/.g4fscript/workspace directory
+- FileDeleteTool: Delete files from the ~/.g4fscript/workspace directory
 """
 
 from __future__ import annotations

@@ -288,19 +288,19 @@ def get_auth_parser(exit_on_error: bool = True) -> ArgumentParser:
 # --------------------------------------------------------------
 def main():
     """
-    Main entry function exposed via CLI (e.g. g4f).
+    Main entry function exposed via CLI (e.g. g4fscript or g4f).
     Handles selecting: api / gui / client / mcp
     """
-    parser = argparse.ArgumentParser(description="Run gpt4free", exit_on_error=False)
-    parser.add_argument("--install-autocomplete", action="store_true", help="Install Bash autocompletion for g4f CLI.")
+    parser = argparse.ArgumentParser(description="Run g4fscript", exit_on_error=False)
+    parser.add_argument("--install-autocomplete", action="store_true", help="Install Bash autocompletion for the g4fscript CLI.")
     args, remaining = parser.parse_known_args()
     if args.install_autocomplete:
         generate_autocomplete()
         return
     
 
-    mode_parser = ArgumentParser(description="Select mode to run g4f in.", exit_on_error=False)
-    mode_parser.add_argument("mode", nargs="?", choices=["api", "gui", "client", "mcp", "auth", "debug"], default="api", help="Mode to run g4f in (default: api).")
+    mode_parser = ArgumentParser(description="Select mode to run g4fscript in.", exit_on_error=False)
+    mode_parser.add_argument("mode", nargs="?", choices=["api", "gui", "client", "mcp", "auth", "debug"], default="api", help="Mode to run g4fscript in (default: api).")
     
     # Preserve original remaining so the API parser gets all args if mode
     # detection fails (e.g. `python -m g4f --port 8080` without a mode prefix).

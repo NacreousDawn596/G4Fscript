@@ -1,12 +1,12 @@
-"""MCP (Model Context Protocol) Server for gpt4free
+"""MCP (Model Context Protocol) Server for g4fscript
 
-This module provides an MCP server implementation that exposes gpt4free capabilities
+This module provides an MCP server implementation that exposes g4fscript capabilities
 through the Model Context Protocol standard, allowing AI assistants to access:
 - Web search functionality
 - Web scraping capabilities
 - Image generation using various providers
 - Safe Python code execution
-- Workspace file management (read, write, list, delete) at ~/.g4f/workspace
+- Workspace file management (read, write, list, delete) at ~/.g4fscript/workspace
 - .pa.py custom provider loading and execution
 """
 

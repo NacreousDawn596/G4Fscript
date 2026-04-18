@@ -52,9 +52,9 @@ class MCPResponse:
 
 
 class MCPServer:
-    """Model Context Protocol server for gpt4free
+    """Model Context Protocol server for g4fscript
     
-    This server exposes gpt4free capabilities through the MCP standard,
+    This server exposes g4fscript capabilities through the MCP standard,
     allowing AI assistants to utilize web search, scraping, and image generation.
     """
     
@@ -80,7 +80,7 @@ class MCPServer:
             'file_delete': FileDeleteTool(),
         }
         self.server_info = {
-            "name": "gpt4free-mcp-server",
+            "name": "g4fscript-mcp-server",
             "version": "1.0.0",
             "description": (
                 "MCP server providing web search, scraping, image generation, "
