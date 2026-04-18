@@ -5,7 +5,7 @@ from os import path
 
 sys.path.append(str(Path(__file__).parent.parent.parent))
 
-import g4f
+import g4fscript
 
 def read_code(text):
     if match := re.search(r"```(python|py|)\n(?P<code>[\S\s]+?)\n```", text):
@@ -29,8 +29,8 @@ Don't remove license comments.
 
 print("Create code...")
 response = []
-for chunk in g4f.ChatCompletion.create(
-    model=g4f.models.default,
+for chunk in g4fscript.ChatCompletion.create(
+    model=g4fscript.models.default,
     messages=[{"role": "user", "content": prompt}],
     timeout=300,
     stream=True

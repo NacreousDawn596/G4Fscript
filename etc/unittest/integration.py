@@ -1,8 +1,8 @@
 import unittest
 import json
 
-from g4f.client import Client, AsyncClient, ChatCompletion
-from g4f.Provider import Copilot, DDG
+from g4fscript.client import Client, AsyncClient, ChatCompletion
+from g4fscript.Provider import Copilot, DDG
 
 DEFAULT_MESSAGES = [{"role": "system", "content": 'Response in json, Example: {"success": false}'},
                     {"role": "user", "content": "Say success true in json"}]

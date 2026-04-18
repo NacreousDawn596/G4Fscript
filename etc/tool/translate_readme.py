@@ -5,10 +5,10 @@ import asyncio
 
 sys.path.append(str(Path(__file__).parent.parent.parent))
 
-import g4f
-g4f.debug.logging = True
-from g4f.debug import access_token
-provider = g4f.Provider.OpenaiChat
+import g4fscript
+g4fscript.debug.logging = True
+from g4fscript.debug import access_token
+provider = g4fscript.Provider.OpenaiChat
 
 iso = "GE"
 language = "german"

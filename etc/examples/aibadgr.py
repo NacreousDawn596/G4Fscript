@@ -8,8 +8,8 @@ Usage:
     python aibadgr.py
 """
 
-from g4f.client import Client
-from g4f.Provider import AIBadgr
+from g4fscript.client import Client
+from g4fscript.Provider import AIBadgr
 
 # Using AI Badgr with the g4f client
 client = Client(

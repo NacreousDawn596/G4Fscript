@@ -2,8 +2,8 @@
 # !! YOU NEED COOKIES / BE LOGGED IN TO chat.reka.ai
 # download an image and save it as test.png in the same folder
 
-from g4f.client import Client
-from g4f.Provider import Reka
+from g4fscript.client import Client
+from g4fscript.Provider import Reka
 
 client = Client(
     provider = Reka # Optional if you set model name to reka-core

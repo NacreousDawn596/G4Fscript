@@ -1,5 +1,5 @@
-from g4f.Provider import __all__, ProviderUtils
-from g4f import ChatCompletion
+from g4fscript.Provider import __all__, ProviderUtils
+from g4fscript import ChatCompletion
 import concurrent.futures
 
 _ = [

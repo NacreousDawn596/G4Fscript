@@ -7,8 +7,8 @@ import sys
 import unittest
 import json
 
-from g4f.providers.response import Reasoning
-from g4f.client.stubs import ChatCompletionDelta, ChatCompletionChunk
+from g4fscript.providers.response import Reasoning
+from g4fscript.client.stubs import ChatCompletionDelta, ChatCompletionChunk
 
 class TestReasoningFieldStandardization(unittest.TestCase):
     

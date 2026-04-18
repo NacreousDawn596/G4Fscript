@@ -1,4 +1,4 @@
-from g4f.client import Client
+from g4fscript.client import Client
 
 client = Client()
 

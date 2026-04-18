@@ -3,8 +3,8 @@ from __future__ import annotations
 import asyncio
 import unittest
 
-from g4f.client import AsyncClient, ImagesResponse
-from g4f.providers.retry_provider import IterListProvider
+from g4fscript.client import AsyncClient, ImagesResponse
+from g4fscript.providers.retry_provider import IterListProvider
 from .mocks import (
     YieldImageResponseProviderMock,
     MissingAuthProviderMock,

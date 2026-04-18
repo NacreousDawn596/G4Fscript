@@ -6,7 +6,7 @@ This script tests the HTTP transport for the MCP server.
 
 import asyncio
 import json
-from g4f.mcp.server import MCPServer, MCPRequest
+from g4fscript.mcp.server import MCPServer, MCPRequest
 
 
 async def test_http_server():

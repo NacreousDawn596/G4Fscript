@@ -1,5 +1,5 @@
-from g4f.client   import Client
-from g4f.Provider import OpenaiChat, RetryProvider
+from g4fscript.client   import Client
+from g4fscript.Provider import OpenaiChat, RetryProvider
 
 # compatible countries: https://pastebin.com/UK0gT9cn
 client = Client(

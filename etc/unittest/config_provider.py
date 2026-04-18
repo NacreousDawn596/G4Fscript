@@ -1,5 +1,5 @@
 """
-Unit tests for g4f.providers.config_provider.
+Unit tests for g4fscript.providers.config_provider.
 
 Tests cover:
 - QuotaCache: set / get (cached vs expired) / invalidate / clear
@@ -14,7 +14,7 @@ from __future__ import annotations
 import time
 import unittest
 
-from g4f.providers.config_provider import (
+from g4fscript.providers.config_provider import (
     QuotaCache,
     ErrorCounter,
     ModelRouteConfig,
@@ -443,7 +443,7 @@ class TestConfigModelProvider(unittest.IsolatedAsyncioTestCase):
 
     async def test_429_invalidates_quota_cache(self):
         """A RateLimitError should invalidate the quota cache for that provider."""
-        from g4f.errors import RateLimitError
+        from g4fscript.errors import RateLimitError
 
         QuotaCache.set("TestProvider", {"balance": 5.0})
 

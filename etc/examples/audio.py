@@ -1,10 +1,10 @@
 import asyncio
-from g4f.client import AsyncClient
-import g4f.Provider
-import g4f.models
+from g4fscript.client import AsyncClient
+import g4fscript.Provider
+import g4fscript.models
 
 async def main():
-    client = AsyncClient(provider=g4f.Provider.PollinationsAI)
+    client = AsyncClient(provider=g4fscript.Provider.PollinationsAI)
 
     # Generate audio with PollinationsAI
     response = await client.chat.completions.create(
@@ -18,7 +18,7 @@ async def main():
     with open("audio.wav", "rb") as audio_file:
         response = await client.chat.completions.create(
             messages="Transcribe this audio",
-            provider=g4f.Provider.Microsoft_Phi_4,
+            provider=g4fscript.Provider.Microsoft_Phi_4,
             media=[[audio_file, "audio.wav"]],
             modalities=["text"],
         )

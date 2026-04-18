@@ -1,4 +1,4 @@
-from g4f.client import Client
+from g4fscript.client import Client
 
 class ConversationHandler:
     def __init__(self, model="gpt-4"):

@@ -1,14 +1,14 @@
-import g4f
+import g4fscript
 import requests
 
-from g4f.client import Client
+from g4fscript.client import Client
 
 client = Client()
 
 # Processing remote image
 remote_image = requests.get("https://raw.githubusercontent.com/xtekky/gpt4free/refs/heads/main/docs/images/cat.jpeg", stream=True).content
 response_remote = client.chat.completions.create(
-    model=g4f.models.default_vision,
+    model=g4fscript.models.default_vision,
     messages=[
         {"role": "user", "content": "What are on this image?"}
     ],
@@ -22,7 +22,7 @@ print("\n" + "-"*50 + "\n")  # Separator
 # Processing local image
 local_image = open("docs/images/cat.jpeg", "rb")
 response_local = client.chat.completions.create(
-    model=g4f.models.default_vision,
+    model=g4fscript.models.default_vision,
     messages=[
         {"role": "user", "content": "What are on this image?"}
     ],

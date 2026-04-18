@@ -4,9 +4,9 @@ import os
 import tempfile
 import unittest
 
-from g4f.cli import get_api_parser, run_api_args
-import g4f.cli as cli_mod
-import g4f.cookies as cookies_mod
+from g4fscript.cli import get_api_parser, run_api_args
+import g4fscript.cli as cli_mod
+import g4fscript.cookies as cookies_mod
 
 
 class TestCLI(unittest.TestCase):

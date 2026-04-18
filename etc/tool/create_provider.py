@@ -6,11 +6,11 @@ from os import path
 sys.path.append(str(Path(__file__).parent.parent.parent))
 
 # Enable logging
-import g4f
-g4f.debug.logging = True
+import g4fscript
+g4fscript.debug.logging = True
 
 # Read auth files
-from g4f.cookies import read_cookie_files
+from g4fscript.cookies import read_cookie_files
 read_cookie_files()
 
 def read_code(text):
@@ -117,8 +117,8 @@ And replace "gpt-3.5-turbo" with `model`.
 
     print("Create code...")
     response = []
-    for chunk in g4f.ChatCompletion.create(
-        model=g4f.models.default,
+    for chunk in g4fscript.ChatCompletion.create(
+        model=g4fscript.models.default,
         messages=prompt,
         stream=True,
     ):

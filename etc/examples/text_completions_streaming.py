@@ -1,5 +1,5 @@
 import asyncio
-from g4f.client import Client, AsyncClient
+from g4fscript.client import Client, AsyncClient
 
 question = """
 Hey! How can I recursively list all files in a directory in Python?

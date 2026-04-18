@@ -5,12 +5,12 @@ import os
 import unittest
 from pathlib import Path
 
-from g4f.mcp.server import MCPServer, MCPRequest
-from g4f.mcp.tools import (
+from g4fscript.mcp.server import MCPServer, MCPRequest
+from g4fscript.mcp.tools import (
     WebSearchTool, WebScrapeTool, ImageGenerationTool,
     PythonExecuteTool, FileReadTool, FileWriteTool, FileListTool, FileDeleteTool,
 )
-from g4f.mcp.pa_provider import execute_safe_code, get_workspace_dir, SAFE_MODULES
+from g4fscript.mcp.pa_provider import execute_safe_code, get_workspace_dir, SAFE_MODULES
 
 try:
     from ddgs import DDGS, DDGSError
@@ -509,7 +509,7 @@ class TestSecurityHardening(unittest.IsolatedAsyncioTestCase):
 
     def test_output_truncation(self):
         """stdout is capped at MAX_OUTPUT_BYTES; truncation notice appears."""
-        from g4f.mcp.pa_provider import MAX_OUTPUT_BYTES
+        from g4fscript.mcp.pa_provider import MAX_OUTPUT_BYTES
         # Produce more bytes than the limit
         r = execute_safe_code(
             f"print('A' * {MAX_OUTPUT_BYTES + 1000})",
@@ -540,7 +540,7 @@ class TestSecurityHardening(unittest.IsolatedAsyncioTestCase):
 
     async def test_tool_safe_mode_ignores_timeout_param(self):
         """In safe mode, timeout parameter is ignored and default is used."""
-        from g4f.mcp.pa_provider import MAX_EXEC_TIMEOUT
+        from g4fscript.mcp.pa_provider import MAX_EXEC_TIMEOUT
         tool = PythonExecuteTool(safe_mode=True)
         # Passing a very large timeout in safe mode should be ignored;
         # the default MAX_EXEC_TIMEOUT is used instead.
@@ -552,7 +552,7 @@ class TestSecurityHardening(unittest.IsolatedAsyncioTestCase):
 
     async def test_tool_safe_mode_ignores_max_depth_param(self):
         """In safe mode, max_depth parameter is ignored."""
-        from g4f.mcp.pa_provider import MAX_RECURSION_DEPTH
+        from g4fscript.mcp.pa_provider import MAX_RECURSION_DEPTH
         tool = PythonExecuteTool(safe_mode=True)
         # Even passing a huge depth, safe-mode always uses MAX_RECURSION_DEPTH
         result = await tool.execute({
@@ -566,10 +566,10 @@ class TestPaProviderRegistry(unittest.TestCase):
 
     def setUp(self):
         """Create a temporary .pa.py file in the workspace for testing."""
-        from g4f.mcp.pa_provider import get_workspace_dir, get_pa_registry, _pa_registry
+        from g4fscript.mcp.pa_provider import get_workspace_dir, get_pa_registry, _pa_registry
         self.workspace = get_workspace_dir()
         # Force a fresh registry for each test
-        import g4f.mcp.pa_provider as _mod
+        import g4fscript.mcp.pa_provider as _mod
         _mod._pa_registry = None
 
         self.pa_file = self.workspace / "registry_test.pa.py"
@@ -588,11 +588,11 @@ class Provider:
     def tearDown(self):
         if self.pa_file.exists():
             self.pa_file.unlink()
-        import g4f.mcp.pa_provider as _mod
+        import g4fscript.mcp.pa_provider as _mod
         _mod._pa_registry = None
 
     def test_list_providers_returns_list(self):
-        from g4f.mcp.pa_provider import get_pa_registry
+        from g4fscript.mcp.pa_provider import get_pa_registry
         reg = get_pa_registry()
         reg.refresh()
         result = reg.list_providers()
@@ -600,7 +600,7 @@ class Provider:
         self.assertGreaterEqual(len(result), 1)
 
     def test_provider_has_required_fields(self):
-        from g4f.mcp.pa_provider import get_pa_registry
+        from g4fscript.mcp.pa_provider import get_pa_registry
         reg = get_pa_registry()
         reg.refresh()
         providers = reg.list_providers()
@@ -617,7 +617,7 @@ class Provider:
 
     def test_filename_not_exposed(self):
         """Provider IDs and info must NOT contain the filename or path."""
-        from g4f.mcp.pa_provider import get_pa_registry
+        from g4fscript.mcp.pa_provider import get_pa_registry
         import json
         reg = get_pa_registry()
         reg.refresh()
@@ -630,7 +630,7 @@ class Provider:
 
     def test_stable_id(self):
         """The same file gets the same ID across refreshes."""
-        from g4f.mcp.pa_provider import get_pa_registry
+        from g4fscript.mcp.pa_provider import get_pa_registry
         reg = get_pa_registry()
         reg.refresh()
         p1 = next(x for x in reg.list_providers() if x["label"] == "RegistryTestProvider")
@@ -639,7 +639,7 @@ class Provider:
         self.assertEqual(p1["id"], p2["id"])
 
     def test_get_provider_class_returns_class(self):
-        from g4f.mcp.pa_provider import get_pa_registry
+        from g4fscript.mcp.pa_provider import get_pa_registry
         reg = get_pa_registry()
         reg.refresh()
         p = next(x for x in reg.list_providers() if x["label"] == "RegistryTestProvider")
@@ -648,12 +648,12 @@ class Provider:
         self.assertTrue(hasattr(cls, "create_async_generator"))
 
     def test_get_provider_class_missing_returns_none(self):
-        from g4f.mcp.pa_provider import get_pa_registry
+        from g4fscript.mcp.pa_provider import get_pa_registry
         reg = get_pa_registry()
         self.assertIsNone(reg.get_provider_class("nonexistent00"))
 
     def test_get_provider_info_returns_dict(self):
-        from g4f.mcp.pa_provider import get_pa_registry
+        from g4fscript.mcp.pa_provider import get_pa_registry
         reg = get_pa_registry()
         reg.refresh()
         p = next(x for x in reg.list_providers() if x["label"] == "RegistryTestProvider")
@@ -663,20 +663,20 @@ class Provider:
         self.assertEqual(info["label"], "RegistryTestProvider")
 
     def test_get_provider_info_missing_returns_none(self):
-        from g4f.mcp.pa_provider import get_pa_registry
+        from g4fscript.mcp.pa_provider import get_pa_registry
         reg = get_pa_registry()
         self.assertIsNone(reg.get_provider_info("nonexistent00"))
 
     def test_id_length(self):
         """IDs should be 8 hex characters."""
-        from g4f.mcp.pa_provider import get_pa_registry
+        from g4fscript.mcp.pa_provider import get_pa_registry
         reg = get_pa_registry()
         reg.refresh()
         for p in reg.list_providers():
             self.assertRegex(p["id"], r'^[0-9a-f]{8}$')
 
     def test_registry_singleton(self):
-        from g4f.mcp.pa_provider import get_pa_registry
+        from g4fscript.mcp.pa_provider import get_pa_registry
         r1 = get_pa_registry()
         r2 = get_pa_registry()
         self.assertIs(r1, r2)
@@ -691,7 +691,7 @@ class TestWorkspaceFileServing(unittest.TestCase):
             import uvicorn   # noqa: F401
         except ImportError:
             self.skipTest("fastapi or uvicorn not installed")
-        from g4f.mcp.pa_provider import get_workspace_dir
+        from g4fscript.mcp.pa_provider import get_workspace_dir
         self.workspace = get_workspace_dir()
         self.html_file = self.workspace / "test_page.html"
         self.css_file = self.workspace / "test_style.css"
@@ -711,7 +711,7 @@ class TestWorkspaceFileServing(unittest.TestCase):
 
     def _safe_types_defined(self) -> str:
         """Return the register_routes source for safe-type assertions."""
-        import g4f.api as api_mod
+        import g4fscript.api as api_mod
         import inspect
         return inspect.getsource(api_mod.Api.register_routes)
 
@@ -738,21 +738,21 @@ class TestWorkspaceFileServing(unittest.TestCase):
 
     def test_workspace_file_route_defined(self):
         """The /pa/files/{file_path:path} route must be registered."""
-        import g4f.api as api_mod
+        import g4fscript.api as api_mod
         import inspect
         src = inspect.getsource(api_mod.Api.register_routes)
         self.assertIn("/pa/files/{file_path:path}", src)
 
     def test_traversal_blocked_by_logic(self):
         """The traversal check must use resolved().relative_to() logic."""
-        import g4f.api as api_mod
+        import g4fscript.api as api_mod
         import inspect
         src = inspect.getsource(api_mod.Api.register_routes)
         self.assertIn("relative_to", src, "Path traversal check missing")
 
     def test_security_headers_present(self):
         """Security headers must be applied to served files."""
-        import g4f.api as api_mod
+        import g4fscript.api as api_mod
         import inspect
         src = inspect.getsource(api_mod.Api.register_routes)
         self.assertIn("X-Content-Type-Options", src)
@@ -764,7 +764,7 @@ class TestWorkspaceFileServing(unittest.TestCase):
 
     def test_html_served_with_csp_sandbox(self):
         """HTML files must be served with CSP sandbox to isolate their origin."""
-        import g4f.api as api_mod
+        import g4fscript.api as api_mod
         import inspect
         src = inspect.getsource(api_mod.Api.register_routes)
         # sandbox without allow-same-origin forces a null origin on the page,
@@ -774,7 +774,7 @@ class TestWorkspaceFileServing(unittest.TestCase):
 
     def test_request_origin_used_in_csp(self):
         """CSP source directives must use the request origin, not 'self'."""
-        import g4f.api as api_mod
+        import g4fscript.api as api_mod
         import inspect
         src = inspect.getsource(api_mod.Api.register_routes)
         # The route must derive the origin from the ASGI scope, not the

@@ -98,11 +98,11 @@ import time
 from pathlib import Path
 from typing import Optional, Any, List
 
-from g4f.client import Client
-from g4f.models import ModelUtils
-from g4f.cookies import read_cookie_files
+from g4fscript.client import Client
+from g4fscript.models import ModelUtils
+from g4fscript.cookies import read_cookie_files
 
-from g4f import debug
+from g4fscript import debug
 debug.logging = True
 
 # Constants

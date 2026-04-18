@@ -1,7 +1,7 @@
 import unittest
 import time
 
-from g4f.tools.run_tools import ThinkingProcessor, Reasoning
+from g4fscript.tools.run_tools import ThinkingProcessor, Reasoning
 
 class TestThinkingProcessor(unittest.TestCase):
     def assertEqualReasoning(self, first, second, msg=None):

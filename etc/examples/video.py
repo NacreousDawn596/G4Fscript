@@ -1,8 +1,8 @@
-import g4f.Provider
-from g4f.client import Client
+import g4fscript.Provider
+from g4fscript.client import Client
 
 client = Client(
-    provider=g4f.Provider.HuggingFaceMedia,
+    provider=g4fscript.Provider.HuggingFaceMedia,
     api_key="hf_***" # Your API key here
 )
 

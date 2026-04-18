@@ -3,13 +3,13 @@ import sys
 from pathlib import Path
 sys.path.append(str(Path(__file__).parent.parent.parent))
 
-import g4f
+import g4fscript
 
 
-async def test(model: g4f.Model):
+async def test(model: g4fscript.Model):
     try:
         try:
-            for response in g4f.ChatCompletion.create(
+            for response in g4fscript.ChatCompletion.create(
                     model=model,
                     messages=[{"role": "user", "content": "write a poem about a tree"}],
                     temperature=0.1,
@@ -19,7 +19,7 @@ async def test(model: g4f.Model):
 
             print()
         except Exception:
-            for response in await g4f.ChatCompletion.create_async(
+            for response in await g4fscript.ChatCompletion.create_async(
                     model=model,
                     messages=[{"role": "user", "content": "write a poem about a tree"}],
                     temperature=0.1,
@@ -39,10 +39,10 @@ async def test(model: g4f.Model):
 async def start_test():
     models_to_test = [
         # GPT-3.5
-        g4f.models.gpt_35_turbo,
+        g4fscript.models.gpt_35_turbo,
 
         # GPT-4
-        g4f.models.gpt_4,
+        g4fscript.models.gpt_4,
     ]
 
     models_working = []

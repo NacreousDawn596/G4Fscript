@@ -1,6 +1,6 @@
 import unittest
 
-from g4f.Provider.needs_auth.mini_max.MiniMax import MiniMax
+from g4fscript.Provider.needs_auth.mini_max.MiniMax import MiniMax
 
 
 class TestMiniMaxProvider(unittest.TestCase):

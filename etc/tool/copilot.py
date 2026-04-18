@@ -3,7 +3,7 @@ from pathlib import Path
 
 sys.path.append(str(Path(__file__).parent.parent.parent))
 
-import g4f
+import g4fscript
 import json
 import os
 import re
@@ -12,8 +12,8 @@ from typing import Union
 from github import Github
 from github.PullRequest import PullRequest
 
-g4f.debug.logging = True
-g4f.debug.version_check = False
+g4fscript.debug.logging = True
+g4fscript.debug.version_check = False
 
 GITHUB_TOKEN = os.getenv('GITHUB_TOKEN')
 GITHUB_REPOSITORY = os.getenv('GITHUB_REPOSITORY')
@@ -94,16 +94,16 @@ def read_text(text: str) -> str:
 
 def get_ai_response(prompt: str, as_json: bool = True) -> Union[dict, str]:
     """
-    Gets a response from g4f API based on the prompt.
+    Gets a response from g4fscript API based on the prompt.
 
     Args:
-        prompt (str): The prompt to send to g4f.
+        prompt (str): The prompt to send to g4fscript.
         as_json (bool): Whether to parse the response as JSON.
 
     Returns:
-        Union[dict, str]: The parsed response from g4f, either as a dictionary or a string.
+        Union[dict, str]: The parsed response from g4fscript, either as a dictionary or a string.
     """
-    response = g4f.ChatCompletion.create(
+    response = g4fscript.ChatCompletion.create(
         G4F_MODEL,
         [{'role': 'user', 'content': prompt}],
         G4F_PROVIDER,

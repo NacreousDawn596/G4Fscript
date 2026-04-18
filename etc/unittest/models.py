@@ -2,9 +2,9 @@ import unittest
 from typing import Type
 from requests.exceptions import RequestException
 
-from g4f.models import __models__
-from g4f.providers.base_provider import BaseProvider, ProviderModelMixin
-from g4f.errors import MissingRequirementsError, MissingAuthError
+from g4fscript.models import __models__
+from g4fscript.providers.base_provider import BaseProvider, ProviderModelMixin
+from g4fscript.errors import MissingRequirementsError, MissingAuthError
 
 class TestProviderHasModel(unittest.TestCase):
     cache: dict = {}

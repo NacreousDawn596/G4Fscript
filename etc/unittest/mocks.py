@@ -1,6 +1,6 @@
-from g4f.providers.base_provider import AbstractProvider, AsyncProvider, AsyncGeneratorProvider
-from g4f.providers.response import ImageResponse
-from g4f.errors import MissingAuthError
+from g4fscript.providers.base_provider import AbstractProvider, AsyncProvider, AsyncGeneratorProvider
+from g4fscript.providers.response import ImageResponse
+from g4fscript.errors import MissingAuthError
 
 class ProviderMock(AbstractProvider):
     working = True

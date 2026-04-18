@@ -1,10 +1,10 @@
 import asyncio
 import unittest
 
-from g4f.providers.base_provider import AsyncGeneratorProvider
-from g4f.providers.response import FinishReason, ToolCalls
-from g4f.providers.tool_support import ToolSupportProvider
-from g4f.tools.run_tools import async_iter_run_tools
+from g4fscript.providers.base_provider import AsyncGeneratorProvider
+from g4fscript.providers.response import FinishReason, ToolCalls
+from g4fscript.providers.tool_support import ToolSupportProvider
+from g4fscript.tools.run_tools import async_iter_run_tools
 
 
 class ToolPlanProviderMock(AsyncGeneratorProvider):

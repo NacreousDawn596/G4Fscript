@@ -1,6 +1,6 @@
 import json
 
-from g4f.api import create_app
+from g4fscript.api import create_app
 
 app = create_app()
 

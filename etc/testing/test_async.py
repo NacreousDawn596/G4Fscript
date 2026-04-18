@@ -5,7 +5,7 @@ import asyncio
 sys.path.append(str(Path(__file__).parent.parent))
 sys.path.append(str(Path(__file__).parent.parent.parent))
 
-import g4f
+import g4fscript
 from testing._providers import get_providers
 from testing.log_time import log_time_async
 
@@ -13,7 +13,7 @@ async def create_async(provider):
     try:
         response = await log_time_async(
             provider.create_async,
-            model=g4f.models.default.name,
+            model=g4fscript.models.default.name,
             messages=[{"role": "user", "content": "Hello, are you GPT 3.5?"}]
         )
         print(f"{provider.__name__}:", response)

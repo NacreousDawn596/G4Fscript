@@ -1,8 +1,8 @@
 import unittest
 
-import g4f.debug
+import g4fscript.debug
 
-g4f.debug.version_check = False
+g4fscript.debug.version_check = False
 
 from .asyncio import *
 from .backend import *

@@ -4,8 +4,8 @@ from colorama import Fore, Style
 
 sys.path.append(str(Path(__file__).parent.parent))
 
-from g4f import Provider, ProviderType, models
-from g4f.Provider import __providers__
+from g4fscript import Provider, ProviderType, models
+from g4fscript.Provider import __providers__
 
 
 def main():

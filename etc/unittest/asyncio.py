@@ -6,9 +6,9 @@ except Exception:
     has_nest_asyncio = False 
 import unittest
 
-import g4f
-from g4f import ChatCompletion
-from g4f.client import Client
+import g4fscript
+from g4fscript import ChatCompletion
+from g4fscript.client import Client
 from .mocks import ProviderMock, AsyncProviderMock, AsyncGeneratorProviderMock
 
 DEFAULT_MESSAGES = [{'role': 'user', 'content': 'Hello'}]
@@ -16,19 +16,19 @@ DEFAULT_MESSAGES = [{'role': 'user', 'content': 'Hello'}]
 class TestChatCompletion(unittest.TestCase):
 
     async def run_exception(self):
-        return ChatCompletion.create(g4f.models.default, DEFAULT_MESSAGES, AsyncProviderMock)
+        return ChatCompletion.create(g4fscript.models.default, DEFAULT_MESSAGES, AsyncProviderMock)
 
     def test_exception(self):
         if has_nest_asyncio:
             self.skipTest('has nest_asyncio')
-        self.assertRaises(g4f.errors.NestAsyncioError, asyncio.run, self.run_exception())
+        self.assertRaises(g4fscript.errors.NestAsyncioError, asyncio.run, self.run_exception())
 
     def test_create(self):
-        result = ChatCompletion.create(g4f.models.default, DEFAULT_MESSAGES, AsyncProviderMock)
+        result = ChatCompletion.create(g4fscript.models.default, DEFAULT_MESSAGES, AsyncProviderMock)
         self.assertEqual("Mock", result)
 
     def test_create_generator(self):
-        result = ChatCompletion.create(g4f.models.default, DEFAULT_MESSAGES, AsyncGeneratorProviderMock)
+        result = ChatCompletion.create(g4fscript.models.default, DEFAULT_MESSAGES, AsyncGeneratorProviderMock)
         self.assertEqual("Mock", result)
         
     def test_await_callback(self):
@@ -39,15 +39,15 @@ class TestChatCompletion(unittest.TestCase):
 class TestChatCompletionAsync(unittest.IsolatedAsyncioTestCase):
 
     async def test_base(self):
-        result = await ChatCompletion.create_async(g4f.models.default, DEFAULT_MESSAGES, ProviderMock)
+        result = await ChatCompletion.create_async(g4fscript.models.default, DEFAULT_MESSAGES, ProviderMock)
         self.assertEqual("Mock",result)
 
     async def test_async(self):
-        result = await ChatCompletion.create_async(g4f.models.default, DEFAULT_MESSAGES, AsyncProviderMock)
+        result = await ChatCompletion.create_async(g4fscript.models.default, DEFAULT_MESSAGES, AsyncProviderMock)
         self.assertEqual("Mock",result)
 
     async def test_create_generator(self):
-        result = await ChatCompletion.create_async(g4f.models.default, DEFAULT_MESSAGES, AsyncGeneratorProviderMock)
+        result = await ChatCompletion.create_async(g4fscript.models.default, DEFAULT_MESSAGES, AsyncGeneratorProviderMock)
         self.assertEqual("Mock",result)
 
 class TestChatCompletionNestAsync(unittest.IsolatedAsyncioTestCase):
@@ -58,15 +58,15 @@ class TestChatCompletionNestAsync(unittest.IsolatedAsyncioTestCase):
         nest_asyncio.apply()
 
     async def test_create(self):
-        result = await ChatCompletion.create_async(g4f.models.default, DEFAULT_MESSAGES, ProviderMock)
+        result = await ChatCompletion.create_async(g4fscript.models.default, DEFAULT_MESSAGES, ProviderMock)
         self.assertEqual("Mock",result)
 
     async def _test_nested(self):
-        result = ChatCompletion.create(g4f.models.default, DEFAULT_MESSAGES, AsyncProviderMock)
+        result = ChatCompletion.create(g4fscript.models.default, DEFAULT_MESSAGES, AsyncProviderMock)
         self.assertEqual("Mock",result)
 
     async def _test_nested_generator(self):
-        result = ChatCompletion.create(g4f.models.default, DEFAULT_MESSAGES, AsyncGeneratorProviderMock)
+        result = ChatCompletion.create(g4fscript.models.default, DEFAULT_MESSAGES, AsyncGeneratorProviderMock)
         self.assertEqual("Mock",result)
 
 if __name__ == '__main__':

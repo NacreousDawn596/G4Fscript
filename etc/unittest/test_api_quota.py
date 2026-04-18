@@ -3,13 +3,13 @@ from __future__ import annotations
 import unittest
 from fastapi.testclient import TestClient
 
-import g4f.api
-from g4f import Provider
+import g4fscript.api
+from g4fscript import Provider
 
 class TestApiQuota(unittest.TestCase):
     def setUp(self):
         # create fresh FastAPI app instance for each test
-        self.app = g4f.api.create_app()
+        self.app = g4fscript.api.create_app()
         self.client = TestClient(self.app)
 
     def test_nonexistent_provider_returns_404(self):

@@ -1,5 +1,5 @@
 import asyncio
-from g4f.client import AsyncClient
+from g4fscript.client import AsyncClient
 
 async def main():
     client = AsyncClient()

@@ -2,12 +2,12 @@ from __future__ import annotations
 
 import unittest
 
-from g4f.errors import ModelNotFoundError
-from g4f.client import Client, AsyncClient, ChatCompletion, ChatCompletionChunk
-from g4f.client.service import get_model_and_provider
-from g4f.providers.types import BaseProvider
-from g4f.Provider.Copilot import Copilot
-from g4f.models import gpt_4o
+from g4fscript.errors import ModelNotFoundError
+from g4fscript.client import Client, AsyncClient, ChatCompletion, ChatCompletionChunk
+from g4fscript.client.service import get_model_and_provider
+from g4fscript.providers.types import BaseProvider
+from g4fscript.Provider.Copilot import Copilot
+from g4fscript.models import gpt_4o
 from .mocks import AsyncGeneratorProviderMock, ModelProviderMock, YieldProviderMock
 
 DEFAULT_MESSAGES = [{'role': 'user', 'content': 'Hello'}]

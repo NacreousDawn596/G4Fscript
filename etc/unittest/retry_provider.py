@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import unittest
 
-from g4f.client import AsyncClient, ChatCompletion, ChatCompletionChunk
-from g4f.providers.retry_provider import IterListProvider
+from g4fscript.client import AsyncClient, ChatCompletion, ChatCompletionChunk
+from g4fscript.providers.retry_provider import IterListProvider
 from .mocks import YieldProviderMock, RaiseExceptionProviderMock, AsyncRaiseExceptionProviderMock, YieldNoneProviderMock
 
 DEFAULT_MESSAGES = [{'role': 'user', 'content': 'Hello'}]

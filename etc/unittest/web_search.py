@@ -10,8 +10,8 @@ try:
 except ImportError:
     has_requirements = False
 
-from g4f.client import AsyncClient
-from g4f.errors import MissingRequirementsError
+from g4fscript.client import AsyncClient
+from g4fscript.errors import MissingRequirementsError
 from .mocks import YieldProviderMock
 
 DEFAULT_MESSAGES = [{'role': 'user', 'content': 'Hello'}]

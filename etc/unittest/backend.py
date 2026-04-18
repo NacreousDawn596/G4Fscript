@@ -4,14 +4,14 @@ import unittest
 import asyncio
 import socket
 from unittest.mock import MagicMock, patch
-from g4f.errors import MissingRequirementsError
+from g4fscript.errors import MissingRequirementsError
 try:
-    from g4f.gui.server.backend_api import Backend_Api
+    from g4fscript.gui.server.backend_api import Backend_Api
     has_requirements = True
 except Exception:
     has_requirements = False
 try:
-    from g4f.tools.web_search import search
+    from g4fscript.tools.web_search import search
     has_search = True
 except Exception:
     has_search = False
@@ -39,22 +39,22 @@ class TestBackendApi(unittest.TestCase):
         self.assertIsInstance(response, list)
         self.assertTrue(len(response) > 0)
 
-    @patch('g4f.image.socket.getaddrinfo')
+    @patch('g4fscript.image.socket.getaddrinfo')
     def test_is_safe_url_with_backslash_confusion(self, mock_getaddrinfo):
         mock_getaddrinfo.return_value = [(socket.AF_INET, socket.SOCK_STREAM, 6, '', ('127.0.0.1', 0))]
-        from g4f.gui.server.backend_api import _is_safe_url
+        from g4fscript.gui.server.backend_api import _is_safe_url
         self.assertFalse(_is_safe_url('http://127.0.0.1:6666\\@www.baidu.com'))
 
-    @patch('g4f.image.socket.getaddrinfo')
+    @patch('g4fscript.image.socket.getaddrinfo')
     def test_is_safe_url_blocks_private(self, mock_getaddrinfo):
         mock_getaddrinfo.return_value = [(socket.AF_INET, socket.SOCK_STREAM, 6, '', ('127.0.0.1', 0))]
-        from g4f.gui.server.backend_api import _is_safe_url
+        from g4fscript.gui.server.backend_api import _is_safe_url
         self.assertFalse(_is_safe_url('http://127.0.0.1'))
 
-    @patch('g4f.image.socket.getaddrinfo')
+    @patch('g4fscript.image.socket.getaddrinfo')
     def test_is_safe_url_allows_public(self, mock_getaddrinfo):
         mock_getaddrinfo.return_value = [(socket.AF_INET, socket.SOCK_STREAM, 6, '', ('8.8.8.8', 0))]
-        from g4f.gui.server.backend_api import _is_safe_url
+        from g4fscript.gui.server.backend_api import _is_safe_url
         self.assertTrue(_is_safe_url('http://example.com'))
 
     def test_search(self):

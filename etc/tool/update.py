@@ -1,5 +1,5 @@
 import os
-from g4f import version
+from g4fscript import version
 from subprocess import call, STDOUT
 
 if __name__ == "__main__":

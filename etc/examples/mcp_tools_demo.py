@@ -8,7 +8,7 @@ It shows how each tool can be used and what kind of results to expect.
 
 import asyncio
 import json
-from g4f.mcp.server import MCPServer, MCPRequest
+from g4fscript.mcp.server import MCPServer, MCPRequest
 
 
 async def demo_web_search():

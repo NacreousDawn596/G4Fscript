@@ -25,8 +25,8 @@ MODEL_ATTRS = (
 
 def import_provider_registry():
     try:
-        from g4f.Provider import ProviderUtils
-        from g4f.errors import MissingRequirementsError
+        from g4fscript.Provider import ProviderUtils
+        from g4fscript.errors import MissingRequirementsError
     except ModuleNotFoundError as exc:
         raise SystemExit(
             f"Missing dependency while importing providers: {exc.name}\n"

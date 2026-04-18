@@ -4,17 +4,17 @@ import asyncio
 
 sys.path.append(str(Path(__file__).parent.parent))
 
-import g4f
+import g4fscript
 from  testing.log_time import log_time, log_time_async, log_time_yield
 
 
 _providers = [
-    g4f.Provider.H2o,
-    g4f.Provider.You,
-    g4f.Provider.HuggingChat,
-    g4f.Provider.OpenAssistant,
-    g4f.Provider.Bing,
-    g4f.Provider.Bard
+    g4fscript.Provider.H2o,
+    g4fscript.Provider.You,
+    g4fscript.Provider.HuggingChat,
+    g4fscript.Provider.OpenAssistant,
+    g4fscript.Provider.Bing,
+    g4fscript.Provider.Bard
 ]
 
 _instruct = "Hello, are you GPT 4?."
@@ -38,11 +38,11 @@ No Stream Total: 10.14 secs
 
 print("Bing: ", end="")
 for response in log_time_yield(
-    g4f.ChatCompletion.create,
-    model=g4f.models.default,
+    g4fscript.ChatCompletion.create,
+    model=g4fscript.models.default,
     messages=[{"role": "user", "content": _instruct}],
-    provider=g4f.Provider.Bing,
-    #cookies=g4f.get_cookies(".huggingface.co"),
+    provider=g4fscript.Provider.Bing,
+    #cookies=g4fscript.get_cookies(".huggingface.co"),
     stream=True,
     auth=True
 ):

@@ -8,7 +8,7 @@ It sends JSON-RPC requests and verifies responses.
 import json
 import sys
 import asyncio
-from g4f.mcp.server import MCPServer, MCPRequest
+from g4fscript.mcp.server import MCPServer, MCPRequest
 
 
 async def test_mcp_server():
@@ -94,7 +94,7 @@ async def test_mcp_server():
     print("All tests passed! ✓")
     print("\nMCP server is working correctly.")
     print("\nTo use the server, run:")
-    print("  python -m g4f.mcp")
+    print("  python -m g4fscript.mcp")
     print("  or")
     print("  g4f mcp")
 

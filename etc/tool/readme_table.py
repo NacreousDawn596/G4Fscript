@@ -2,12 +2,12 @@ import re
 from urllib.parse import urlparse
 import asyncio
 
-from g4f import models, ChatCompletion
-from g4f.providers.types import BaseRetryProvider, ProviderType
-from g4f.providers.base_provider import ProviderModelMixin
-from g4f.Provider import __providers__
-from g4f.models import _all_models
-from g4f import debug
+from g4fscript import models, ChatCompletion
+from g4fscript.providers.types import BaseRetryProvider, ProviderType
+from g4fscript.providers.base_provider import ProviderModelMixin
+from g4fscript.Provider import __providers__
+from g4fscript.models import _all_models
+from g4fscript import debug
 
 debug.logging = True
 
@@ -56,7 +56,7 @@ def print_providers():
             lines.append(
                 f"### {getattr(_provider, 'label', _provider.__name__)}",
             )
-            provider_name = f"`g4f.Provider.{_provider.__name__}`"
+            provider_name = f"`g4fscript.Provider.{_provider.__name__}`"
             lines.append(f"| Provider | {provider_name} |")
             lines.append("| -------- | ---- |")
             
@@ -137,7 +137,7 @@ def print_models():
             continue
         base_provider = base_provider_names[model.base_provider]
         if not isinstance(model.best_provider, BaseRetryProvider):
-            provider_name = f"g4f.Provider.{model.best_provider.__name__}"
+            provider_name = f"g4fscript.Provider.{model.best_provider.__name__}"
         else:
             provider_name = f"{len(model.best_provider.providers)}+ Providers"
         provider_url = provider_urls[model.base_provider]
@@ -166,7 +166,7 @@ def print_image_models():
             vision_models = "✔️"
         else:
             vision_models = "❌"
-        lines.append(f'| {label} | `g4f.Provider.{provider.__name__}` | {image_models}| {vision_models} | {website} |')
+        lines.append(f'| {label} | `g4fscript.Provider.{provider.__name__}` | {image_models}| {vision_models} | {website} |')
 
     return lines
 

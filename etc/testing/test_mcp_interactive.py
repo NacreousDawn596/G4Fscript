@@ -19,7 +19,7 @@ async def simulate_mcp_client():
     print("\nThis test simulates JSON-RPC 2.0 messages between client and server.")
     print("The MCP server uses stdio transport for communication.\n")
     
-    from g4f.mcp.server import MCPServer, MCPRequest
+    from g4fscript.mcp.server import MCPServer, MCPRequest
     server = MCPServer()
     
     # Test sequence of requests
@@ -116,7 +116,7 @@ async def simulate_mcp_client():
     print("How to Use the MCP Server:")
     print(f"{'═' * 70}\n")
     print("1. Start the server:")
-    print("   $ python -m g4f.mcp")
+    print("   $ python -m g4fscript.mcp")
     print("   or")
     print("   $ g4f mcp")
     print()
@@ -125,13 +125,13 @@ async def simulate_mcp_client():
     print('     "mcpServers": {')
     print('       "gpt4free": {')
     print('         "command": "python",')
-    print('         "args": ["-m", "g4f.mcp"]')
+    print('         "args": ["-m", "g4fscript.mcp"]')
     print('       }')
     print('     }')
     print('   }')
     print()
     print("3. Or test via stdin/stdout:")
-    print('   $ echo \'{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}\' | python -m g4f.mcp')
+    print('   $ echo \'{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}\' | python -m g4fscript.mcp')
     print()
     print("The server will:")
     print("  • Read JSON-RPC requests from stdin (one per line)")
